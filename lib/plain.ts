@@ -301,4 +301,8 @@ export const plainSummary: Record<string, { fr: string; en: string }> = {
     fr: "Une app de finances personnelles faite en équipe de six, avec énormément de tests pour garantir sa fiabilité. J'en ai été le contributeur le plus actif.",
     en: "A personal-finance app built by a team of six, with lots of tests to guarantee reliability. I was its most active contributor.",
   },
+  "ton-personal-shopper": {
+    fr: "Une personal shopper au Canada achète des vêtements et des produits de beauté pour des clients en Côte d'Ivoire. J'ai conçu son site de commandes : on colle le lien d'un article, on voit le prix dans sa monnaie et on suit son colis, sans tout faire par WhatsApp.",
+    en: "A personal shopper in Canada buys clothes and beauty products for clients in Côte d'Ivoire. I designed her ordering site: paste an item's link, see the price in your own currency and track your parcel, without doing everything over WhatsApp.",
+  },
 };

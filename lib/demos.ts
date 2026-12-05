@@ -157,6 +157,31 @@ export const demos: Demo[] = [
     },
   },
   {
+    id: "ton-personal-shopper",
+    name: "TON Personal Shopper",
+    src: "/ton-personal-shopper/index.html",
+    poster: "/images/demos/ton-personal-shopper.jpg",
+    kind: { fr: "Plateforme de commandes · personal shopper", en: "Ordering platform · personal shopper" },
+    device: "desktop",
+    minutes: 2,
+    steps: {
+      fr: [
+        "Ouvrez le menu et parcourez les pages : panier, simulateur, suivi, bons plans, départs…",
+        "Ajoutez un article au panier à partir d'un lien.",
+        "Ouvrez l'espace administrateur (lien en bas du menu).",
+      ],
+      en: [
+        "Open the menu and browse the pages: cart, simulator, tracking, deals, departures…",
+        "Add an item to the cart from a link.",
+        "Open the admin area (link at the bottom of the menu).",
+      ],
+    },
+    note: {
+      fr: "Prototype en validation : commandes, dates, promotions et tarifs sont des exemples, le numéro WhatsApp est masqué.",
+      en: "Prototype in validation: orders, dates, promotions and rates are examples, and the WhatsApp number is hidden.",
+    },
+  },
+  {
     id: "crcc",
     name: "CRCC · Refonte",
     src: "/crcc/index.html",

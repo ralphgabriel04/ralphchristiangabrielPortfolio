@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TON Personal Shopper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ton-theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+/* Layout idea: boutique éditoriale de TON. Crème en fond, brun en encre, grands titres Didone, blocs bruns pleins pour ce qui engage (devis, panier, espace privé). */
+:root{
+  --creme:#F7EFE6; --papier:#FFFBF6; --beige:#EADCCB; --taupe:#B89476; --brun:#3E2A1E; --accent:#8A5A36;
+  --texte:#4E3A2D; --doux:#6B5747; --trait:#DCC9B3; --bord:#9A8370; --sur-brun:#EADCCB; --sur-brun-doux:#D9C3AC; --trait-brun:#6A5140;
+  --ok:#2F6B4F; --alerte:#9A3B2E;
+  --serif:'Bodoni Moda',Didot,'Bodoni MT',Georgia,serif; --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bloc:#3E2A1E; --sur-bloc:#F7EFE6; --accent-bloc:#8A5A36; --logo-filter:none;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --creme:#1A120E; --papier:#241913; --beige:#33251C; --brun:#F3E7DA; --accent:#D8A97F; --texte:#E3D3C2; --doux:#BFA890; --trait:#4A382C; --bord:#8A7260;
+  --ok:#7CC9A3; --alerte:#E79284; --logo-filter:brightness(0) invert(.93) sepia(.22) saturate(1.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--brun);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:1.05}
+h1{font-size:clamp(38px,5.2vw,72px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:20px;font-weight:600}
+em{font-weight:400}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sec{padding:80px 0}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.between{justify-content:space-between}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:44px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{font-size:19px;color:var(--texte);max-width:60ch;text-wrap:pretty}
+.muted{color:var(--doux);font-size:15px}
+.serif{font-family:var(--serif)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 26px;border:1px solid var(--brun);background:transparent;color:var(--brun);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--bloc);border-color:var(--bloc);color:var(--sur-bloc)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--papier)}
+.btn.primary:hover{background:var(--bloc);border-color:var(--brun)}
+.btn.dark{background:var(--bloc);border-color:var(--bloc);color:var(--sur-bloc)}
+.btn.dark:hover{background:var(--accent-bloc);border-color:var(--accent-bloc)}
+.btn.light{background:var(--sur-bloc);border-color:var(--sur-bloc);color:var(--bloc)}
+.btn.light:hover{background:#EADCCB;border-color:#EADCCB;color:var(--bloc)}
+.btn.ghost-light{border-color:var(--sur-bloc);color:var(--sur-bloc)}
+.btn.ghost-light:hover{background:var(--sur-bloc);color:var(--bloc)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.card{background:var(--papier);border:1px solid var(--trait);padding:26px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15}
+.dark-block{background:var(--bloc);color:var(--sur-bloc);padding:30px}
+.dark-block .muted{color:var(--sur-brun-doux)}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--doux);padding:3px 10px;color:var(--texte);white-space:nowrap}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+.tag.fill{background:var(--bloc);border-color:var(--brun);color:var(--sur-bloc)}
+.f{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+.f span small{font-weight:400;color:var(--doux);font-size:15px}
+input,select,textarea{font:inherit;color:var(--brun)}
+.in{height:52px;width:100%;padding:0 14px;border:1px solid var(--bord);background:var(--papier);border-radius:0}
+textarea.in{height:auto;padding:14px;resize:vertical}
+input[type=file].in{height:auto;padding:14px;border-style:dashed;font-size:15px;font-weight:400}
+.note{border:1px solid var(--trait);background:var(--papier);padding:16px 18px;font-size:15px;color:var(--texte)}
+.note.good{border-color:var(--ok);color:var(--ok)}
+.note.bad{border-color:var(--alerte);color:var(--alerte)}
+dl{margin:0}
+.kv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:14px 0;border-top:1px solid var(--trait)}
+.kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.dark-block .kv{border-color:var(--trait-brun)}
+.dark-block .kv dt{color:var(--sur-brun)}
+.kv.total{border-top-color:currentColor;font-size:19px;font-weight:600}
+
+/* bandeau prototype */
+.proto{background:var(--beige);color:var(--texte);font-size:14px;text-align:center;padding:8px 16px}
+/* en-tête */
+header.site{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:1px solid var(--trait)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.bar .logo{margin-right:auto}
+.bar nav.main{order:2}
+.bar .bar-tools{order:3}
+.logo img{height:46px;width:auto;filter:var(--logo-filter)}
+nav.main{display:flex;align-items:center;gap:22px;font-size:15px}
+nav.main a{text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--accent)}
+nav.main a[aria-current=page]{border-bottom-color:var(--accent);color:var(--accent)}
+nav.main a.cart-link{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px 8px 20px;border-radius:24px;background:var(--bloc);color:var(--sur-bloc);font-weight:600;border-bottom:0;transition:background .2s var(--ease),transform .2s var(--ease)}
+nav.main a.cart-link:hover{background:var(--accent-bloc);color:var(--sur-bloc);transform:translateY(-2px)}
+nav.main a.cart-link .ic{width:19px;height:19px}
+.badge{min-width:30px;height:30px;border-radius:15px;margin-left:4px;background:var(--taupe);color:#3E2A1E;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-variant-numeric:tabular-nums}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--brun);background:transparent;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:1020px){
+  .burger{display:inline-flex}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--creme);border-bottom:1px solid var(--trait);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 0;border-bottom:1px solid var(--trait)}
+  nav.main a.cart-link{justify-content:center;margin-top:14px;padding:8px 20px}
+}
+/* accueil */
+.hero{padding:64px 0 80px}
+.hero .visual{background:#EADCCB;min-height:300px;display:flex;align-items:center;justify-content:center;padding:40px}
+.hero .visual img{max-width:400px;width:100%}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;background:var(--bloc);color:var(--sur-bloc);padding:22px 26px;text-decoration:none}
+.next:hover{background:var(--accent-bloc)}
+.brands{background:var(--papier);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);padding:34px 0;text-align:center}
+.brands .names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-family:var(--serif);font-size:24px;letter-spacing:.14em;text-transform:uppercase}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{border-top:1px solid var(--brun);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+ol.steps .n{font-family:var(--serif);font-style:italic;font-size:52px;line-height:1;color:var(--accent)}
+.band{background:var(--papier);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.brown{background:var(--bloc);color:var(--sur-bloc)}
+.brown .eyebrow{color:#D9B596}
+.brown .lead{color:var(--sur-brun)}
+ul.plain{list-style:none;margin:0;padding:0}
+.brown ul.plain li{border-top:1px solid var(--trait-brun);padding:20px 0}
+.brown ul.plain li p{color:var(--sur-brun-doux)}
+/* bons plans */
+.deal{background:var(--papier);border:1px solid var(--trait);display:flex;flex-direction:column}
+.deal .top{background:var(--beige);min-height:170px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.deal .top .b{font-family:var(--serif);font-style:italic;font-size:40px;line-height:1}
+.deal .pct{align-self:flex-start;background:var(--bloc);color:var(--sur-bloc);padding:4px 12px;font-weight:600;font-variant-numeric:tabular-nums}
+.deal .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.old{text-decoration:line-through;color:var(--doux)}
+/* panier */
+fieldset{margin:0;min-width:0;border:1px solid var(--trait);background:var(--papier);padding:24px;display:flex;flex-direction:column;gap:18px}
+fieldset.bare{border:0;background:transparent;padding:0}
+legend{font-family:var(--serif);font-size:24px;padding:0 8px}
+fieldset.bare legend{padding:0;margin-bottom:6px}
+.qty{display:flex;align-items:center;height:52px;border:1px solid var(--bord);background:var(--papier)}
+.qty button{width:52px;height:50px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--brun)}
+.qty span{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.thumb{width:72px;height:72px;object-fit:cover;border:1px solid var(--trait)}
+.aside{position:sticky;top:96px}
+.add{min-height:56px;border:1px dashed var(--brun);background:transparent;font:inherit;font-weight:600;color:var(--brun);cursor:pointer}
+.add:hover{background:var(--beige)}
+.item{background:var(--papier);border:1px solid var(--trait);border-radius:6px;overflow:hidden;animation:enter .35s var(--ease) both;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.item:focus-within{border-color:var(--taupe);box-shadow:0 10px 28px rgba(62,42,30,.1)}
+.it-head{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--beige)}
+.it-n{width:40px;height:40px;border-radius:50%;background:var(--bloc);color:var(--sur-bloc);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.it-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.it-t strong{font-size:17px}
+.it-t span{font-size:14px;color:var(--doux);overflow-wrap:anywhere}
+.it-del{width:44px;height:44px;border-radius:50%;border:1px solid var(--bord);background:transparent;color:var(--brun);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.it-del:hover{background:var(--alerte);border-color:var(--alerte);color:var(--papier)}
+.it-body{padding:22px 20px;display:flex;flex-direction:column;gap:18px}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:14px;margin-right:12px;padding:8px 14px;border:1px solid var(--brun);background:transparent;color:var(--brun);cursor:pointer}
+.in{transition:border-color .15s,box-shadow .15s}
+.in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.theme{width:46px;height:46px;border-radius:50%;border:1px solid var(--bord);background:transparent;color:var(--brun);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .2s var(--ease),transform .3s var(--ease)}
+.theme:hover{background:var(--beige);transform:rotate(20deg)}
+.bar-tools{display:flex;align-items:center;gap:10px}
+html.theming *{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)!important}
+/* recherche */
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.drop{position:relative;display:flex;align-items:center;gap:16px;padding:22px;border:1.5px dashed var(--bord);background:var(--creme);cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent);background:var(--beige)}
+.drop.over{transform:scale(1.01)}
+.drop .ic-wrap{background:var(--bloc);color:var(--sur-bloc)}
+.drop-t{display:flex;flex-direction:column;min-width:0}
+.drop-t span{font-size:14px;color:var(--doux)}
+.previews{display:flex;flex-wrap:wrap;gap:10px}
+.previews:empty{display:none}
+.previews img{width:84px;height:84px;object-fit:cover;border:1px solid var(--trait);animation:enter .3s var(--ease) both}
+ol.how{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait-brun)}
+ol.how li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--trait-brun)}
+ol.how div{display:flex;flex-direction:column}
+ol.how div span{font-size:14px;color:var(--sur-brun-doux)}
+/* résumé du panier */
+.cart-sum{flex:1 1 340px;min-width:0;background:var(--bloc);color:var(--sur-bloc);padding:28px;display:flex;flex-direction:column;gap:20px;border-radius:4px;box-shadow:0 18px 40px rgba(62,42,30,.18)}
+.cs-head{display:flex;align-items:center;gap:14px}
+.cs-head .ic-wrap{background:var(--taupe);color:#3E2A1E}
+.cs-head h2{font-size:25px;line-height:1.1}
+.cs-head p{font-size:14px;color:var(--sur-brun-doux)}
+.cs-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait-brun)}
+.cs-list li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--trait-brun)}
+.cs-n{width:28px;height:28px;border-radius:50%;border:1px solid var(--taupe);color:var(--sur-brun);font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.cs-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.cs-t span{font-size:14px;color:var(--sur-brun-doux);overflow-wrap:anywhere}
+.cs-q{background:rgba(247,239,230,.12);padding:4px 12px;border-radius:14px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cs-go{width:100%;white-space:nowrap;padding:13px 16px;min-height:56px;font-size:17px}
+.cs-trust{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--sur-brun)}
+.cs-trust li{display:flex;align-items:center;gap:10px}
+.cs-trust .ic{color:var(--taupe);width:18px;height:18px}
+.cs-sim{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;padding:10px 14px;border:1px solid var(--trait-brun);color:var(--sur-bloc);text-decoration:none;font-size:15px;font-weight:600;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.cs-sim:hover{background:rgba(247,239,230,.1);border-color:var(--taupe)}
+.cs-sim .ic:last-child{transition:transform .2s var(--ease)}
+.cs-sim:hover .ic:last-child{transform:translateX(4px)}
+/* suivi */
+ol.track{list-style:none;margin:0;padding:0}
+ol.track li{display:flex;gap:16px;min-height:66px}
+ol.track .rail{display:flex;flex-direction:column;align-items:center;width:22px;flex-shrink:0}
+ol.track .dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--bord);background:var(--papier);margin-top:5px}
+ol.track li.done .dot{background:var(--brun);border-color:var(--brun)}
+ol.track li.now .dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--beige)}
+ol.track .line{width:1px;flex:1;background:var(--bord);margin:6px 0}
+ol.track li.todo .t{color:var(--doux)}
+ol.track .t{font-weight:600}
+/* départs, listes */
+.line-item{background:var(--papier);border:1px solid var(--trait);padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.line-item .grow{flex:1 1 240px;min-width:0}
+.big-date{font-family:var(--serif);font-size:30px;line-height:1.1}
+/* fidélité */
+.meter{display:flex;gap:8px}
+.meter span{flex:1;height:10px;border:1px solid #D9B596}
+.meter span.on{background:#D9B596}
+.code{font-family:var(--serif);font-size:32px;letter-spacing:.08em}
+/* admin */
+.admin-top{background:var(--bloc);color:var(--sur-bloc)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:46px;padding:8px 16px;border:1px solid var(--bord);background:var(--papier);font:inherit;color:var(--brun);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bloc);border-color:var(--brun);color:var(--sur-bloc);font-weight:600}
+.stat{flex:1 1 200px}
+.stat .v{font-family:var(--serif);font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+.nip{font-family:var(--serif);font-size:26px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+/* pied */
+footer.site{background:var(--bloc);color:var(--sur-brun);padding:56px 0;font-size:15px}
+footer.site .h{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sur-brun-doux)}
+footer.site a{color:var(--sur-bloc)}
+.mono{width:64px;height:64px;border-radius:50%;background:#F7EFE6;display:flex;align-items:center;justify-content:center}
+.mono img{height:44px;width:auto}
+/* WhatsApp */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa button.fab{height:54px;padding:0 20px;border-radius:27px;border:2px solid var(--creme);background:var(--bloc);color:var(--sur-bloc);font:inherit;font-weight:600;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,30,.3)}
+.wa-msg{margin:0;background:var(--beige);padding:10px 12px;border-radius:2px 12px 12px 12px;font-size:14px;color:var(--texte)}
+.wa .pop{display:flex;flex-direction:column;gap:10px;max-width:300px;background:var(--papier);border:1px solid var(--brun);padding:16px 18px;font-size:15px;box-shadow:0 6px 20px rgba(62,42,30,.2)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* mouvement : une courbe, des durées courtes, chaque geste a une réponse */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.ic{width:20px;height:20px;flex-shrink:0}
+.ic-wrap{width:52px;height:52px;border-radius:50%;background:var(--beige);color:var(--brun);display:flex;align-items:center;justify-content:center;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.ic-wrap .ic{width:24px;height:24px}
+.card,.deal,.line-item{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.card:hover,.deal:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(62,42,30,.12);border-color:var(--taupe)}
+.card:hover .ic-wrap{background:var(--bloc);color:var(--sur-bloc);transform:rotate(-6deg)}
+.btn{transition:background .18s var(--ease),color .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn .ic{transition:transform .2s var(--ease)}
+.btn:hover .ic.arrow{transform:translateX(4px)}
+a.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--accent);padding:10px 0;text-decoration:none}
+a.more .ic{transition:transform .2s var(--ease)}
+a.more:hover .ic{transform:translateX(5px)}
+header.site{transition:box-shadow .25s var(--ease)}
+header.site.scrolled{box-shadow:0 6px 24px rgba(62,42,30,.12)}
+nav.main a{transition:color .15s,border-color .15s}
+.badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.view.enter{animation:enter .45s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero .lift>*{animation:enter .7s var(--ease) both}
+.hero .lift>*:nth-child(2){animation-delay:.08s}.hero .lift>*:nth-child(3){animation-delay:.16s}.hero .lift>*:nth-child(4){animation-delay:.24s}
+.hero .visual{animation:enter .9s var(--ease) .15s both}
+.hero .visual img{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rv{opacity:0;transform:translateY(24px)}
+.rv.shown{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;gap:56px;width:max-content;font-family:var(--serif);font-size:26px;letter-spacing:.14em;text-transform:uppercase;animation:slide 26s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .track span{white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+ol.track li.done .line{background:var(--brun)}
+ol.track li.now .dot{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(138,90,54,.55)}100%{box-shadow:0 0 0 12px rgba(138,90,54,0)}}
+.tick{display:inline-block;animation:tick .35s var(--ease)}
+@keyframes tick{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+fieldset.item{animation:enter .35s var(--ease) both}
+.qty button{transition:background .15s}.qty button:hover{background:var(--beige)}
+.wa button.fab{transition:transform .2s var(--ease),background .2s}
+.wa button.fab:hover{transform:translateY(-3px);background:var(--accent-bloc)}
+.wa button.fab::after{content:"";position:absolute;inset:-2px;border-radius:29px;border:2px solid var(--accent);animation:ring 2.6s ease-out 1.2s 3}
+.wa button.fab{position:relative}
+@keyframes ring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+.wa .pop{animation:enter .25s var(--ease) both}
+.wa .pop[hidden]{display:none}
+.toast{border:1px solid var(--trait-brun);position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,20px);opacity:0;background:var(--bloc);color:var(--sur-bloc);padding:14px 20px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(62,42,30,.3);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.tabs button{display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.tabs button:hover{background:var(--beige)}
+.tabs button[aria-pressed=true]:hover{background:var(--bloc)}
+footer.site .li{display:flex;align-items:center;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+/* menu : quatre liens en ligne, le reste dans un grand menu plein écran */
+.bar{min-height:84px}
+nav.main{display:flex;gap:34px;margin:0 auto 0 48px;order:0}
+nav.main a{position:relative;padding:14px 0;border-bottom:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav.main a:hover::after,nav.main a[aria-current=page]::after{transform:scaleX(1)}
+nav.main a[aria-current=page]{border-bottom:0}
+.bar .logo{margin-right:0}
+.bar-tools{gap:12px}
+.cart-link{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px 8px 20px;border-radius:24px;background:var(--bloc);color:var(--sur-bloc);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s var(--ease),transform .2s var(--ease)}
+.cart-link:hover{background:var(--accent-bloc);transform:translateY(-2px)}
+.cart-link .ic{width:19px;height:19px}
+.burger{display:inline-flex;width:auto;height:48px;padding:0 18px;gap:12px;border-radius:24px;border:1px solid var(--brun);background:transparent;color:var(--brun);font:inherit;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:26;transition:background .2s var(--ease),color .2s var(--ease)}
+.burger:hover{background:var(--bloc);border-color:var(--bloc);color:var(--sur-bloc)}
+.burger-i{display:flex;flex-direction:column;gap:6px;width:20px}
+.burger-i i{display:block;height:2px;background:currentColor;transition:transform .3s var(--ease)}
+.burger[aria-expanded=true] .burger-i i:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] .burger-i i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:19;background:var(--creme);overflow-y:auto;padding:28px 0 48px;animation:menuin .35s var(--ease) both}
+.menu[hidden]{display:none}
+@keyframes menuin{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.menu-in{display:flex;flex-direction:column;gap:28px}
+.menu-top{display:flex;align-items:center;justify-content:space-between}
+.menu-list{list-style:none;margin:0;padding:0;counter-reset:m;border-bottom:1px solid var(--trait)}
+.menu-list li{counter-increment:m}
+.menu-list .mn::before{content:counter(m,decimal-leading-zero)}
+@media (min-width:1021px){.menu-list li.dup{display:none}.menu-list a{padding:26px 0}.menu-list .ml{font-size:clamp(44px,5.2vw,68px)!important}.menu-list .md{font-size:16px;max-width:none}}
+.menu-list li{border-top:1px solid var(--trait);animation:enter .5s var(--ease) both}
+.menu-list a{display:flex;align-items:baseline;gap:18px;padding:18px 0;text-decoration:none;transition:padding .3s var(--ease),color .2s}
+.menu-list a:hover,.menu-list a[aria-current=page]{padding-left:14px;color:var(--accent)}
+.menu-list .mn{font-size:13px;letter-spacing:.14em;color:var(--doux);font-variant-numeric:tabular-nums;width:26px}
+.menu-list .ml{font-family:var(--serif);font-size:clamp(27px,3vw,40px);line-height:1.1}
+.menu-list .md{margin-left:auto;font-size:14px;color:var(--doux);text-align:right;max-width:220px}
+.menu-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:15px;color:var(--doux)}
+body.menu-open{overflow:hidden}
+body.menu-open .wa{display:none}
+@media (max-width:1020px){
+  nav.main{display:none!important}
+  .bar{min-height:72px}
+  .cart-link{padding:8px 8px 8px 14px}
+  .cart-link .cl{display:none}
+  .logo img{height:36px}
+  .bar-tools{gap:8px}
+  .theme{width:44px;height:44px}
+  .burger{padding:0 14px}
+  .burger-l{display:none}
+  .menu-list .md{display:none}
+}
+
+/* pied de page */
+footer.site{padding:72px 0 92px;font-size:15px}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1.1fr .9fr;gap:48px}
+.ft-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.ft-brand p{max-width:34ch;color:var(--sur-brun-doux)}
+.ft-name{font-family:var(--serif);font-size:28px;line-height:1.1;color:var(--sur-bloc)}
+.ft-col{display:flex;flex-direction:column;gap:12px}
+.ft-col .h{margin-bottom:4px}
+footer.site .ft-col a{color:var(--sur-brun);text-decoration:none;align-self:flex-start;transition:color .2s var(--ease),transform .2s var(--ease)}
+footer.site .ft-col a:hover{color:var(--sur-bloc);transform:translateX(5px)}
+.ft-col .li .ic{color:var(--taupe)}
+.ft-soc{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--trait-brun);padding-bottom:10px}
+.ft-soc small{font-size:13px;color:var(--sur-brun-doux)}
+.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;margin-top:56px;padding-top:22px;border-top:1px solid var(--trait-brun);font-size:14px;color:var(--sur-brun-doux)}
+footer.site .ft-bot a{color:var(--sur-brun);text-decoration:none}
+footer.site .ft-bot a:hover{color:var(--sur-bloc)}
+@media (max-width:980px){.ft-top{grid-template-columns:1fr 1fr;gap:40px 32px}.ft-brand{grid-column:1/-1}}
+@media (max-width:560px){.ft-top{grid-template-columns:1fr}footer.site{padding-bottom:96px}}
+
+/* ouverture du site (animation fournie) */
+#ton-intro {
+  --ton-duree: 2300ms;
+  --u: calc(clamp(0ms, var(--ton-duree), 2500ms) / 100);
+  --fond: #EADCCB;
+  --encre: #3E2A1E;
+  --ruban: #B89476;
+  --courbe: cubic-bezier(.35, 0, .2, 1);
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+html[data-theme="dark"] #ton-intro {
+  --fond: #1A120E;
+  --encre: #F7EFE6;
+  --ruban: #F7EFE6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ton-intro[open] {
+    display: block;
+    animation: ton-rideau calc(16 * var(--u)) cubic-bezier(.55, 0, .28, 1)
+               calc(84 * var(--u)) both;
+  }
+}
+#ton-intro summary {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+}
+#ton-intro summary::-webkit-details-marker { display: none; }
+#ton-intro svg {
+  display: block;
+  width: min(94vw, 510px, 118vh);
+  height: auto;
+  overflow: visible;
+}
+#ton-intro .phase {
+  animation: var(--effet) calc(var(--temps) * var(--u)) var(--courbe)
+             calc(var(--depart) * var(--u)) both;
+}
+#ton-intro .trace { --effet: ton-trace; stroke-dasharray: 1 1; }
+#ton-intro .apparait { --effet: ton-apparition; }
+#ton-intro .etiquette { transform-origin: 692px 280px; transform-box: view-box; }
+#ton-intro text { fill: currentColor; text-anchor: middle; }
+@keyframes ton-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ton-apparition { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ton-descente { from { transform: translateY(-128px); } to { transform: translateY(0); } }
+@keyframes ton-balancement {
+  0%, 100% { transform: rotate(0deg); }
+  36% { transform: rotate(7deg); }
+  74% { transform: rotate(-2.5deg); }
+}
+@keyframes ton-rideau { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+
+.boot .hero .lift>*{animation-delay:2s}
+.boot .hero .lift>*:nth-child(2){animation-delay:2.08s}.boot .hero .lift>*:nth-child(3){animation-delay:2.16s}.boot .hero .lift>*:nth-child(4){animation-delay:2.24s}
+.boot .hero .visual{animation-delay:2.1s}
+.boot .view.enter{animation:none}
+</style>
+</head>
+<body class="boot">
+<details id="ton-intro" open>
+  <summary aria-label="Passer l’ouverture de TON Personal Shopper">
+    <svg viewBox="65 75 1100 728" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="ton-plume" x="360" y="220" width="415" height="375"
+              maskUnits="userSpaceOnUse" style="mask-type:alpha">
+          <path class="phase trace" style="--depart:0;--temps:22"
+                d="M510 254 C607 206 732 288 735 404 C742 488 659 583 564 580
+                   C470 581 403 495 412 406 C418 339 464 280 510 254 Z"
+                pathLength="1" fill="none" stroke="currentColor" stroke-width="134"/>
+        </mask>
+        <clipPath id="ton-anse">
+          <path d="M497 246 C510 177 552 120 602 121 C667 117 706 191 706 295
+                   L671 264 C669 197 649 144 616 133 C579 120 546 174 532 235 Z"/>
+        </clipPath>
+        <clipPath id="ton-attache">
+          <path d="M640 242 Q692 264 738 317 V420 H640 Z"/>
+        </clipPath>
+      </defs>
+
+      <g mask="url(#ton-plume)">
+        <path fill="var(--ruban)" fill-rule="evenodd"
+              d="M566 235 C665 232 756 309 759 408 C763 501 675 585 562 585
+                 C460 586 375 512 375 421 C375 329 469 237 566 235 Z
+                 M575 241 C505 245 451 335 452 417 C452 499 498 573 564 575
+                 C634 579 705 485 713 399 C722 322 650 239 575 241 Z"/>
+        <path fill="currentColor"
+              d="M599 238 C502 220 391 305 377 398 C370 448 387 497 431 537
+                 C398 499 398 450 417 400 C451 315 528 243 599 238 Z"/>
+      </g>
+      <g clip-path="url(#ton-anse)">
+        <path class="phase trace" style="--depart:22;--temps:9"
+              d="M509 259 C528 175 565 123 604 125 C656 123 692 202 689 303"
+              pathLength="1" fill="none" stroke="currentColor" stroke-width="78"/>
+      </g>
+      <g clip-path="url(#ton-attache)">
+        <g class="phase" style="--effet:ton-descente;--depart:31;--temps:8">
+          <g class="phase etiquette" style="--effet:ton-balancement;--depart:39;--temps:13">
+            <path fill="currentColor" stroke="var(--fond)" stroke-width="4"
+                  d="M687 273 H697 V305 Q711 310 711 324 V389 Q711 401 699 401
+                     H683 Q672 401 672 389 V324 Q672 310 687 305 Z"/>
+            <circle cx="692" cy="323" r="4.4" fill="var(--fond)"/>
+          </g>
+        </g>
+      </g>
+      <g class="phase apparait" style="--depart:52;--temps:8" fill="currentColor">
+        <path d="M125 244 H423 V301 L416 310 Q399 252 346 252 H309 V516
+                 Q309 565 360 568 V573 H192 V568 Q242 565 242 516 V252 H213
+                 Q146 252 131 323 H125 Z"/>
+        <path d="M742 243 H842 L1056 507 V296 Q1056 249 1015 247 V243 H1106
+                 V247 Q1063 251 1063 296 V572 H1026 L797 289 V517
+                 Q797 565 844 568 V572 H742 V568 Q790 565 790 517 V274
+                 Q770 247 742 247 Z"/>
+      </g>
+      <text class="phase apparait" style="--depart:60;--temps:7" x="615" y="658"
+            font-family="Hanken Grotesk, Arial, sans-serif" font-size="38"
+            letter-spacing="10">PERSONAL SHOPPER</text>
+      <path class="phase trace" style="--depart:67;--temps:6" d="M494 699 H736"
+            pathLength="1" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <text class="phase apparait" style="--depart:73;--temps:6" x="615" y="765"
+            font-family="Hanken Grotesk, Arial, sans-serif" font-size="40"
+            letter-spacing="2">Canada · Côte d’Ivoire</text>
+    </svg>
+  </summary>
+</details>
+<div class="proto">Démo du prototype réalisé par Ralph Christian Gabriel pour TON Personal Shopper. Commandes, dates, promotions et tarifs sont des exemples. <a href="/en/projects/ton-personal-shopper" target="_top">Retour au portfolio</a></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#accueil"><img src="assets/logo-horizontal.png" alt="TON Personal Shopper, retour à l'accueil"></a>
+    <nav class="main" id="nav" aria-label="Navigation principale"></nav>
+    <div class="bar-tools">
+      <button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"></button>
+      <a class="cart-link" id="cart-link" href="#panier"></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="burger-l">Menu</span><span class="burger-i" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap menu-in">
+    <span class="eyebrow">Menu</span>
+    <nav aria-label="Toutes les pages"><ol class="menu-list" id="menu-list"></ol></nav>
+    <div class="menu-foot"><span>WhatsApp officiel : [numéro masqué dans la démo]</span><a href="#admin">Espace administrateur</a></div>
+  </div>
+</div>
+<main id="app"></main>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <span class="mono"><img src="assets/monogramme.png" alt=""></span>
+        <span class="ft-name">TON Personal Shopper</span>
+        <p>Vos achats au Canada, livrés en Côte d'Ivoire. Un seul site officiel, un seul numéro.</p>
+        <a class="btn light sm" id="foot-wa" href="https://wa.me/" target="_blank" rel="noopener" data-ico="chat">Écrire sur WhatsApp</a>
+      </div>
+      <nav class="ft-col" aria-label="Pages du site"><span class="h">Le site</span><a href="#panier">Mon panier</a><a href="#simulateur">Simulateur de prix</a><a href="#bons-plans">Bons plans du Canada</a><a href="#departs">Calendrier des départs</a><a href="#recherche">Trouve-moi cet article</a><a href="#fidelite">Fidélité et parrainage</a><a href="#suivi">Suivi de commande</a></nav>
+      <div class="ft-col"><span class="h">Contact officiel</span><span class="li" data-ico="chat">[numéro masqué dans la démo]</span><span class="li" data-ico="mail">[COURRIEL À AJOUTER]</span><span class="li" data-ico="plane">Expéditions vers Abidjan</span></div>
+      <div class="ft-col"><span class="h">Réseaux officiels</span><span class="ft-soc">TikTok<small>[à ajouter]</small></span><span class="ft-soc">Instagram<small>[à ajouter]</small></span><span class="ft-soc">Facebook<small>[à ajouter]</small></span></div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 TON Personal Shopper. Service indépendant, sans affiliation avec les enseignes citées.</span>
+      <a class="li" href="#admin" data-ico="lock">Espace administrateur</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="wa">
+  <div class="pop" id="wa-pop" hidden></div>
+  <button class="fab" id="wa-btn" type="button" aria-expanded="false" aria-controls="wa-pop">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    WhatsApp
+  </button>
+</div>
+
+<script>
+(function(){
+'use strict';
+var BRANDS=['SHEIN','Zara','Nike','Dior','Sephora','Chanel','Autre enseigne'];
+var STATUTS=['Devis en préparation','Devis envoyé','Paiement validé','Achat effectué','Article réceptionné au Canada','Colis expédié',"Disponible en Côte d'Ivoire"];
+var NOTES=['Je vérifie la disponibilité et les prix au Canada.','Votre devis est prêt. Le paiement lance l\'achat.','Votre paiement est bien reçu.','Vos articles sont achetés auprès des enseignes.','Vos articles sont arrivés chez moi et vérifiés.',"En route vers la Côte d'Ivoire.",'Retrait avec votre NIP.'];
+var TOP=[['bons-plans','Bons plans'],['departs','Départs'],['simulateur','Simulateur'],['suivi','Suivi']];
+var MENU=[['accueil','Accueil','Le service en un coup d\'œil'],['simulateur','Simulateur de prix','Estimation en $ CA et en F CFA'],['bons-plans','Bons plans du Canada','Les promotions du moment'],['departs','Calendrier des départs','Dates et réservation de place'],['recherche','Trouve-moi cet article','Une photo suffit'],['fidelite','Fidélité et parrainage','Votre carte et votre code'],['suivi','Suivi de commande','Où en est mon colis']];
+var PAGES=[['accueil','Accueil'],['simulateur','Simulateur'],['bons-plans','Bons plans'],['departs','Départs'],['recherche','Trouve-moi cet article'],['fidelite','Fidélité'],['suivi','Suivi']];
+var KEY='ton-proto-v1';
+
+function seed(){return{
+  tarifs:{service:10,taxes:14.975,kg:15,fx:440},
+  promos:[{code:'TON10',pct:10}],
+  deals:[
+    {id:1,brand:'Zara',titre:'Manteaux et vestes d\'hiver',promo:89.9,prix:149.9,fin:'5 décembre 2026'},
+    {id:2,brand:'Sephora',titre:'Coffrets de soins des Fêtes',promo:45,prix:60,fin:'10 décembre 2026'},
+    {id:3,brand:'Nike',titre:'Chaussures de course, modèles de la saison passée',promo:84,prix:140,fin:'1er décembre 2026'}],
+  departs:[
+    {id:1,date:'12 décembre 2026',limite:'5 décembre 2026',arrivee:'22 décembre 2026',places:8},
+    {id:2,date:'9 janvier 2027',limite:'2 janvier 2027',arrivee:'19 janvier 2027',places:15},
+    {id:3,date:'6 février 2027',limite:'30 janvier 2027',arrivee:'16 février 2027',places:20}],
+  orders:[
+    {num:'TON-1024',nom:'Cliente A',tel:'+225 01 00 00 00 01',ville:'Abidjan, Cocody',depart:'12 décembre 2026',st:4,prix:260,poids:2,promo:'',nip:'',items:[{brand:'Zara',desc:'Manteau en laine',taille:'M',couleur:'Noir',qty:1},{brand:'Sephora',desc:'Coffret de soin',taille:'',couleur:'',qty:2}]},
+    {num:'TON-1025',nom:'Client B',tel:'+225 01 00 00 00 02',ville:'Abidjan, Marcory',depart:'12 décembre 2026',st:1,prix:160,poids:1.2,promo:'',nip:'',items:[{brand:'Nike',desc:'Chaussures de course',taille:'42',couleur:'Blanc',qty:1}]},
+    {num:'TON-1026',nom:'Cliente C',tel:'+225 01 00 00 00 03',ville:'Bouaké',depart:'9 janvier 2027',st:0,prix:0,poids:0,promo:'',nip:'',items:[{brand:'SHEIN',desc:'Robe longue',taille:'S',couleur:'Vert',qty:2},{brand:'SHEIN',desc:'Sac bandoulière',taille:'',couleur:'Beige',qty:1}]},
+    {num:'TON-1023',nom:'Cliente A',tel:'+225 01 00 00 00 01',ville:'Abidjan, Cocody',depart:'14 novembre 2026',st:6,prix:520,poids:0.8,promo:'',nip:'4718',items:[{brand:'Chanel',desc:'Lunettes de soleil',taille:'',couleur:'Noir',qty:1}]}],
+  recherches:[],
+  reserved:{},
+  seq:1027
+};}
+var S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.tarifs)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var itemSeq=1;
+function blank(brand,desc){return{id:itemSeq++,brand:brand||'SHEIN',lien:'',desc:desc||'',taille:'',couleur:'',qty:1,photo:''}}
+var UI={cart:[blank()],client:{nom:'',tel:'',ville:'',depart:''},lastOrder:null,suivi:'TON-1024',suiviTried:false,sim:{prix:'',poids:'',code:''},tab:'commandes',rechercheSent:false,fidTel:'',msg:''};
+
+var IC={
+bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+plane:'<path d="M21 3L3 10.5l6.5 2.5L12 20l3-6 6-11z"/><path d="M9.5 13L21 3"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+gift:'<rect x="4" y="9" width="16" height="11"/><path d="M3 9h18V6H3zM12 6v14M12 6c-1.5-3-5-3-5-.8S10 6 12 6zm0 0c1.5-3 5-3 5-.8S14 6 12 6z"/>',
+shield:'<path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6L12 3z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/>',
+key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M16 6l3 3M14 8l2 2"/>',
+chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5z"/>',
+arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
+check:'<path d="M4 12.5l5 5L20 6.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
+users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.1.8 3.5 2.9 3.5 5.7"/>',
+percent:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+box:'<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3.5 6l8.5 7 8.5-7"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="1"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',
+moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.500M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.100l1.800-1.800"/>',
+camera:'<path d="M4 8h3.5l1.500-2.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/>'
+};
+function ico(n,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
+/* Numéro WhatsApp officiel, chiffres seulement avec l'indicatif (ex. 2250700000000). Vide = WhatsApp demande à qui envoyer. */
+var WA_NUMBER='';
+function waHref(m){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m)}
+function waMsg(){var r=route(),o;
+  if(r==='suivi'&&(o=findOrder(UI.suivi)))return 'Bonjour TON Personal Shopper, je vous écris au sujet de ma commande '+o.num+'.';
+  if(r==='panier')return UI.lastOrder?('Bonjour TON Personal Shopper, je viens d\'envoyer ma demande '+UI.lastOrder.num+'.'):'Bonjour TON Personal Shopper, j\'ai une question avant d\'envoyer mon panier.';
+  if(r==='recherche')return 'Bonjour TON Personal Shopper, je cherche un article et j\'aimerais votre aide.';
+  if(r==='departs')return 'Bonjour TON Personal Shopper, j\'ai une question sur les prochains départs.';
+  if(r==='simulateur')return 'Bonjour TON Personal Shopper, j\'aimerais un devis pour un article.';
+  if(r==='bons-plans')return 'Bonjour TON Personal Shopper, un bon plan m\'intéresse.';
+  return 'Bonjour TON Personal Shopper, j\'ai une question.'}
+function waBtn2(label,cls){return '<a class="btn '+(cls||'')+'" href="'+waHref(waMsg())+'" target="_blank" rel="noopener">'+ico('chat')+label+'</a>'}
+function paintWa(){var m=waMsg();var fw=document.getElementById('foot-wa');if(fw)fw.href=waHref(m);document.getElementById('wa-pop').innerHTML='<strong>Écrire à TON sur WhatsApp</strong><p class="wa-msg">'+esc(m)+'</p><a class="btn dark sm" href="'+waHref(m)+'" target="_blank" rel="noopener" style="width:100%">'+ico('chat')+'Ouvrir WhatsApp'+ico('arrow','arrow')+'</a><span class="muted" style="font-size:13px">Le message est déjà écrit, vous pouvez le modifier avant d\'envoyer.</span>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isNaN(n)||n<0?0:n}
+function cad(n){return n.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+' $ CA'}
+function fcfa(n){return Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' F CFA'}
+function dec(n){return String(n).replace('.',',')}
+function promoPct(code){code=String(code||'').trim().toUpperCase();for(var i=0;i<S.promos.length;i++)if(S.promos[i].code===code)return S.promos[i].pct;return 0}
+function quote(prix,poids,code){var t=S.tarifs,pct=promoPct(code);var service=prix*t.service/100;var remise=service*pct/100;var taxes=prix*t.taxes/100;var ship=poids*t.kg;var total=prix+service-remise+taxes+ship;return{prix:prix,service:service,remise:remise,pct:pct,taxes:taxes,ship:ship,total:total,fcfa:total*t.fx}}
+function findOrder(n){n=String(n||'').trim().toUpperCase();for(var i=0;i<S.orders.length;i++)if(S.orders[i].num===n)return S.orders[i];return null}
+function cartCount(){return UI.cart.reduce(function(a,x){return a+x.qty},0)}
+function route(){var h=location.hash.replace('#','');var ok=PAGES.some(function(p){return p[0]===h})||h==='panier'||h==='admin';return ok?h:'accueil'}
+
+/* ---------- vues ---------- */
+function head(eyebrow,title,lead){return '<div class="stack" style="gap:14px;max-width:760px"><p class="eyebrow">'+eyebrow+'</p><h1 style="font-size:clamp(36px,4.6vw,60px)">'+title+'</h1><p class="lead">'+lead+'</p></div>'}
+function dealCard(d){var pct=d.prix>0?Math.round((1-d.promo/d.prix)*100):0;
+  return '<article class="deal"><div class="top"><span class="pct">−'+pct+' %</span><span class="b">'+esc(d.brand)+'</span></div><div class="body"><h3>'+esc(d.titre)+'</h3><p><strong>'+cad(d.promo)+'</strong> <span class="old">'+cad(d.prix)+'</span></p><p class="muted" style="flex:1">Jusqu\'au '+esc(d.fin)+' · environ '+fcfa(quote(d.promo,0,'').prix*S.tarifs.fx)+' avant frais</p><button class="btn dark sm" type="button" data-act="deal-add" data-id="'+d.id+'" style="align-self:flex-start">'+ico('bag')+'Ajouter à mon panier</button></div></article>'}
+
+function vAccueil(){var d=S.departs[0];
+  return '<section class="wrap hero split" style="align-items:center"><div class="stack lift" style="gap:26px"><p class="eyebrow">Personal shopper · Canada vers Côte d\'Ivoire</p><h1>Achetez au Canada. <em>Recevez en Côte d\'Ivoire.</em></h1><p class="lead">SHEIN, Zara, Nike, Dior, Sephora et bien d\'autres. Collez les liens de vos articles dans un seul panier, recevez un devis clair en francs CFA, puis suivez votre colis jusqu\'au retrait.</p><div class="row"><a class="btn primary" href="#panier">'+ico('bag')+'Composer mon panier'+ico('arrow','arrow')+'</a><a class="btn" href="#simulateur">'+ico('calc')+'Estimer le prix</a></div></div>'
+  +'<div class="stack"><div class="visual"><img src="assets/logo-principal.png" alt="TON Personal Shopper"></div>'+(d?'<a class="next" href="#departs"><span class="stack" style="gap:2px"><span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sur-brun-doux)">Prochain départ vers Abidjan</span><span class="serif" style="font-size:26px">'+esc(d.date)+'</span></span><span style="font-size:15px">Commandes jusqu\'au '+esc(d.limite)+'</span></a>':'')+'</div></section>'
+  +'<section class="brands"><div class="wrap stack" style="align-items:center"><div class="marquee" aria-label="Enseignes : SHEIN, Zara, Nike, Dior, Sephora, Chanel et bien d\'autres"><div class="track" aria-hidden="true">'+['Shein','Zara','Nike','Dior','Sephora','Chanel','Shein','Zara','Nike','Dior','Sephora','Chanel','Shein','Zara','Nike','Dior','Sephora','Chanel','Shein','Zara','Nike','Dior','Sephora','Chanel'].map(function(b){return '<span>'+b+'</span>'}).join('')+'</div></div><p class="muted">Service indépendant, sans affiliation avec les enseignes citées. Chaque article est acheté au Canada auprès de l\'enseigne.</p></div></section>'
+  +'<section class="wrap sec stack" style="gap:40px"><div class="stack" style="gap:12px;max-width:640px"><p class="eyebrow">Mes services</p><h2>Tout ce que je fais pour vous, depuis le Canada</h2></div><div class="grid g4">'
+  +svc('Panier multi-marques','Plusieurs liens, plusieurs enseignes, une seule demande. Tailles, couleurs, quantités et photos au même endroit.','Composer mon panier','#panier','bag')
+  +svc('Trouve-moi cet article','Vous avez une photo ou une description, mais pas la marque ? Je cherche l\'article au Canada pour vous.','Lancer une recherche','#recherche','search')
+  +svc('Bons plans du Canada','Je publie les promotions que je repère dans les enseignes canadiennes, comme le Cyber Monday.','Voir les bons plans','#bons-plans','tag')
+  +svc('Expédition et retrait','Départs réguliers vers la Côte d\'Ivoire. Réservez une place pour votre colis et retirez-le avec votre NIP.','Voir les départs','#departs','plane')
+  +'</div></section>'
+  +'<section class="band"><div class="wrap sec stack" style="gap:40px"><div class="stack" style="gap:12px;max-width:640px"><p class="eyebrow">Comment ça marche</p><h2>Du lien au retrait, en quatre étapes</h2></div><ol class="steps grid g4">'
+  +stp('01','Composez votre panier','Collez les liens de vos articles, toutes enseignes confondues, avec tailles, couleurs et quantités.')
+  +stp('02','Recevez votre devis','Je vérifie la disponibilité et les prix au Canada, puis je vous envoie un devis détaillé.')
+  +stp('03','Payez, je passe l\'achat','Paiement validé, j\'achète vos articles et je les réceptionne au Canada.')
+  +stp('04','Suivez et retirez','Votre colis part au prochain départ. Vous le suivez ici et le retirez avec votre NIP.')
+  +'</ol></div></section>'
+  +'<section class="wrap sec split"><div class="stack" style="gap:18px;align-items:flex-start"><p class="eyebrow">Mes tarifs</p><h2>Des frais annoncés avant de payer</h2><p class="lead">Chaque devis détaille le prix de l\'article, mes frais, les taxes et l\'expédition. Le simulateur vous donne une première estimation en dollars canadiens et en francs CFA.</p><a class="btn primary" href="#simulateur">Estimer ma commande</a></div><dl style="border-bottom:1px solid var(--trait)">'
+  +kv('Frais de service',dec(S.tarifs.service)+' % du prix de l\'article')+kv('Taxes canadiennes',dec(S.tarifs.taxes)+' %')+kv('Expédition Canada vers Côte d\'Ivoire',cad(S.tarifs.kg)+' par kg')+kv('Taux appliqué','1 $ CA = '+dec(S.tarifs.fx)+' F CFA')+kv('Modes de paiement','[À PRÉCISER]')+'</dl></section>'
+  +'<section class="band"><div class="wrap sec stack" style="gap:36px"><div class="row between" style="align-items:flex-end"><div class="stack" style="gap:12px;max-width:640px"><p class="eyebrow">Bons plans du Canada</p><h2>Les promotions que je repère pour vous</h2></div><a class="btn" href="#bons-plans">Voir tous les bons plans</a></div><div class="grid g3">'+S.deals.slice(0,3).map(dealCard).join('')+'</div></div></section>'
+  +'<section class="wrap sec grid" style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))"><div class="stack" style="background:var(--beige);padding:36px;align-items:flex-start"><span class="ic-wrap" style="background:var(--papier)">'+ico('heart')+'</span><p class="eyebrow">Fidélité</p><h2 style="font-size:34px">Vos commandes vous rapportent</h2><p style="color:var(--texte);flex:1">Chaque commande compte. À la cinquième, une récompense vous attend.</p><a class="btn dark" href="#fidelite">Voir ma carte</a></div><div class="stack" style="background:var(--beige);padding:36px;align-items:flex-start"><span class="ic-wrap" style="background:var(--papier)">'+ico('gift')+'</span><p class="eyebrow">Parrainage</p><h2 style="font-size:34px">Recommandez, vous êtes remercié</h2><p style="color:var(--texte);flex:1">Partagez votre code. À la première commande de votre filleul, vous êtes récompensé.</p><a class="btn dark" href="#fidelite">Obtenir mon code</a></div></section>'
+  +'<section class="brown"><div class="wrap sec split"><div class="stack" style="gap:18px"><p class="eyebrow">Site officiel</p><h2>Une seule adresse, <em>la mienne.</em></h2><p class="lead">Toutes les commandes passent par ce site. Si un compte ou un numéro vous contacte en mon nom ailleurs, vérifiez-le ici avant de payer quoi que ce soit.</p></div><ul class="plain" style="border-bottom:1px solid var(--trait-brun)"><li><h3 class="row" style="gap:10px">'+ico('receipt')+'Devis écrit avant tout paiement</h3><p>Rien à payer avant votre accord.</p></li><li><h3 class="row" style="gap:10px">'+ico('key')+'Retrait avec un NIP personnel</h3><p>Votre colis n\'est remis qu\'à la personne qui présente le code.</p></li><li><h3 class="row" style="gap:10px">'+ico('shield')+'Un seul numéro et des comptes vérifiés</h3><p>Mon WhatsApp et mes réseaux officiels sont listés en bas de chaque page.</p></li></ul></div></section>'
+  +'<section class="band"><div class="wrap sec stack" style="align-items:center;text-align:center;gap:22px"><h2 style="font-size:clamp(38px,5vw,64px)">Un article en tête ?</h2><p class="lead">Envoyez-moi le lien, ou seulement une photo. Je m\'occupe du reste.</p><div class="row" style="justify-content:center"><a class="btn primary" href="#panier">Composer mon panier</a><a class="btn" href="#recherche">Trouve-moi cet article</a></div></div></section>';
+}
+function svc(t,p,l,h,i){return '<div class="card"><span class="ic-wrap">'+ico(i)+'</span><h3>'+t+'</h3><p style="color:var(--texte);flex:1">'+p+'</p><a class="more" href="'+h+'">'+l+ico('arrow')+'</a></div>'}
+function stp(n,t,p){return '<li><span class="n">'+n+'</span><h3>'+t+'</h3><p style="color:var(--texte)">'+p+'</p></li>'}
+function kv(k,v,cls){return '<div class="kv'+(cls?' '+cls:'')+'"><dt>'+k+'</dt><dd>'+v+'</dd></div>'}
+
+function asideHTML(){var n=cartCount();
+  return '<div class="cs-head"><span class="ic-wrap">'+ico('bag')+'</span><div><h2>Mon panier</h2><p>'+n+' article'+(n>1?'s':'')+' · '+UI.cart.length+' ligne'+(UI.cart.length>1?'s':'')+'</p></div></div>'
+  +'<ul class="cs-list">'+UI.cart.map(function(it,i){var d=[it.desc,it.taille&&('Taille '+it.taille),it.couleur].filter(Boolean).map(esc).join(' · ');
+    return '<li><span class="cs-n">'+(i+1)+'</span><div class="cs-t"><strong>'+esc(it.brand)+'</strong><span>'+(d||(it.lien?'Lien ajouté':'Lien à ajouter'))+'</span></div><span class="cs-q">× '+it.qty+'</span></li>'}).join('')+'</ul>'
+  +(UI.msg?'<p class="note bad" role="alert">'+esc(UI.msg)+'</p>':'')
+  +'<button class="btn light cs-go" type="submit">Soumettre ma demande'+ico('arrow','arrow')+'</button>'
+  +'<ul class="cs-trust"><li>'+ico('shield')+'Aucun paiement à cette étape</li><li>'+ico('receipt')+'Devis détaillé en F CFA sur WhatsApp</li><li>'+ico('box')+'Suivi en ligne jusqu\'au retrait</li></ul>'
+  +'<a class="cs-sim" href="#simulateur">'+ico('calc')+'Estimer le prix avant d\'envoyer'+ico('arrow')+'</a>'}
+function vPanier(){
+  if(UI.lastOrder){var o=UI.lastOrder;return '<section class="wrap sec stack" style="max-width:760px;gap:22px;align-items:flex-start"><p class="eyebrow">Demande envoyée</p><h1 style="font-size:clamp(36px,4.6vw,60px)">Merci. Votre panier est bien reçu.</h1><p class="lead">Je vérifie vos articles au Canada et je vous envoie votre devis. Gardez votre numéro de commande pour suivre l\'avancement.</p><div class="dark-block stack" style="align-self:stretch;gap:6px"><span class="muted">Votre numéro de commande</span><span class="code tick">'+esc(o.num)+'</span></div><div class="row"><button class="btn primary" type="button" data-act="track" data-id="'+esc(o.num)+'">Suivre cette commande</button>'+waBtn2('Écrire sur WhatsApp')+'<button class="btn" type="button" data-act="new-cart">Nouveau panier</button></div></section>'}
+  var items=UI.cart.map(function(it,i){
+    var sub=[it.desc,it.taille&&('Taille '+it.taille),it.couleur].filter(Boolean).map(esc).join(' · ');
+    return '<div class="item" role="group" aria-label="Article '+(i+1)+'"><div class="it-head"><span class="it-n">'+(i+1)+'</span><div class="it-t"><strong>Article '+(i+1)+' · <span id="ib-'+it.id+'" style="font-size:inherit;color:inherit;display:inline">'+esc(it.brand)+'</span></strong><span id="is-'+it.id+'">'+(sub||'Collez le lien, puis précisez taille et couleur')+'</span></div>'+(UI.cart.length>1?'<button class="it-del" type="button" aria-label="Retirer l\'article '+(i+1)+'" data-act="remove" data-id="'+it.id+'">'+ico('trash')+'</button>':'')+'</div><div class="it-body"><div class="grid g2">'
+    +'<label class="f" for="b-'+it.id+'"><span>Enseigne</span><select class="in" id="b-'+it.id+'" data-item="'+it.id+'" data-k="brand">'+BRANDS.map(function(b){return '<option'+(b===it.brand?' selected':'')+'>'+b+'</option>'}).join('')+'</select></label>'
+    +'<label class="f" for="l-'+it.id+'"><span>Lien de l\'article</span><input class="in" id="l-'+it.id+'" type="url" placeholder="Collez le lien copié sur le site" value="'+esc(it.lien)+'" data-item="'+it.id+'" data-k="lien"></label></div>'
+    +'<label class="f" for="d-'+it.id+'"><span>Nom de l\'article <small>(facultatif)</small></span><input class="in" id="d-'+it.id+'" type="text" value="'+esc(it.desc)+'" data-item="'+it.id+'" data-k="desc"></label>'
+    +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:18px">'
+    +'<label class="f" for="t-'+it.id+'"><span>Taille</span><input class="in" id="t-'+it.id+'" type="text" placeholder="M, 38, 42…" value="'+esc(it.taille)+'" data-item="'+it.id+'" data-k="taille"></label>'
+    +'<label class="f" for="c-'+it.id+'"><span>Couleur</span><input class="in" id="c-'+it.id+'" type="text" placeholder="Noir, beige…" value="'+esc(it.couleur)+'" data-item="'+it.id+'" data-k="couleur"></label>'
+    +'<div class="f"><span id="ql-'+it.id+'">Quantité</span><div class="qty" role="group" aria-labelledby="ql-'+it.id+'"><button type="button" aria-label="Diminuer la quantité" data-act="less" data-id="'+it.id+'">−</button><span aria-live="polite">'+it.qty+'</span><button type="button" aria-label="Augmenter la quantité" data-act="more" data-id="'+it.id+'">+</button></div></div></div>'
+    +'<div class="row">'+(it.photo?'<img class="thumb" src="'+it.photo+'" alt="Photo jointe pour l\'article '+(i+1)+'">':'')+'<label class="f" for="p-'+it.id+'" style="flex:1 1 240px"><span>Photo de l\'article <small>(facultatif)</small></span><input class="in" id="p-'+it.id+'" type="file" accept="image/*" data-photo="'+it.id+'"></label></div>'
+    +'</div></div>'}).join('');
+  var c=UI.client;
+  return '<section class="wrap sec" style="padding-top:56px"><form id="cart-form" novalidate><div class="row" style="align-items:flex-start;gap:44px"><div class="stack" style="flex:999 1 560px;min-width:0;gap:30px">'
+  +head('Panier multi-marques','Vos articles, toutes enseignes confondues','Ajoutez autant d\'articles que vous voulez. Une ligne par article, un seul envoi.')
+  +'<div class="stack" style="gap:20px">'+items+'<button class="add row" type="button" data-act="add" style="justify-content:center">'+ico('plus')+'Ajouter un autre article</button></div>'
+  +'<fieldset class="bare"><legend>Vos coordonnées</legend><div class="grid g2">'
+  +'<label class="f" for="c-nom"><span>Nom complet</span><input class="in" id="c-nom" type="text" autocomplete="name" value="'+esc(c.nom)+'" data-client="nom"></label>'
+  +'<label class="f" for="c-tel"><span>Numéro WhatsApp</span><input class="in" id="c-tel" type="tel" autocomplete="tel" placeholder="+225…" value="'+esc(c.tel)+'" data-client="tel"></label>'
+  +'<label class="f" for="c-ville"><span>Ville ou commune</span><input class="in" id="c-ville" type="text" placeholder="Abidjan, Cocody…" value="'+esc(c.ville)+'" data-client="ville"></label>'
+  +'<label class="f" for="c-dep"><span>Départ souhaité</span><select class="in" id="c-dep" data-client="depart">'+S.departs.map(function(d){return '<option'+(d.date===c.depart?' selected':'')+'>'+esc(d.date)+'</option>'}).join('')+'</select></label>'
+  +'</div></fieldset></div>'
+  +'<aside class="cart-sum aside" id="cart-aside" aria-label="Résumé du panier">'+asideHTML()+'</aside></div></form></section>'}
+
+function simOut(){var q=quote(num(UI.sim.prix),num(UI.sim.poids),UI.sim.code);
+  return kv('Prix de l\'article',cad(q.prix))+kv('Frais de service ('+dec(S.tarifs.service)+' %)',cad(q.service))+(q.pct?kv('Code promo (−'+q.pct+' % sur les frais)','−'+cad(q.remise)):'')+kv('Taxes canadiennes ('+dec(S.tarifs.taxes)+' %)',cad(q.taxes))+kv('Expédition ('+cad(S.tarifs.kg)+' par kg)',cad(q.ship))+kv('Total estimé',cad(q.total),'total')
+  +'<div class="stack" style="gap:4px;margin-top:22px"><span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sur-brun-doux)">Soit environ</span><span class="serif tick" style="font-size:clamp(36px,5vw,54px);line-height:1.05;font-variant-numeric:tabular-nums">'+fcfa(q.fcfa)+'</span></div>'}
+function vSimulateur(){var s=UI.sim;
+  return '<section class="wrap sec stack" style="padding-top:56px;gap:36px">'+head('Simulateur de prix','Combien coûtera ma commande ?','Entrez le prix affiché sur le site canadien. Vous obtenez une estimation en dollars canadiens et en francs CFA.')
+  +'<div class="split"><div class="stack" style="gap:20px">'
+  +'<label class="f" for="s-prix"><span>Prix de l\'article ($ CA)</span><input class="in" id="s-prix" type="text" inputmode="decimal" placeholder="Exemple : 120" value="'+esc(s.prix)+'" data-sim="prix"></label>'
+  +'<label class="f" for="s-poids"><span>Poids estimé du colis (kg)</span><input class="in" id="s-poids" type="text" inputmode="decimal" placeholder="Exemple : 1,5" value="'+esc(s.poids)+'" data-sim="poids"></label>'
+  +'<label class="f" for="s-code"><span>Code promo <small>(facultatif)</small></span><input class="in" id="s-code" type="text" autocapitalize="characters" placeholder="Exemple : TON10" value="'+esc(s.code)+'" data-sim="code"></label>'
+  +'<p class="note">Un t-shirt pèse environ 0,2 kg, une paire de chaussures environ 1 kg, un manteau environ 1,5 kg.</p></div>'
+  +'<section class="dark-block stack" aria-label="Estimation" style="gap:18px"><h2 style="font-size:30px">Votre estimation</h2><dl id="sim-out" aria-live="polite">'+simOut()+'</dl><p class="muted">Estimation indicative. Le prix définitif est confirmé par un devis.</p><a class="btn light" href="#panier">Demander mon devis'+ico('arrow','arrow')+'</a></section></div></section>'}
+
+function vSuivi(){var o=findOrder(UI.suivi),body;
+  if(!o){body=UI.suiviTried?'<p class="note bad" role="alert">Aucune commande ne porte ce numéro. Vérifiez le numéro reçu sur WhatsApp, par exemple TON-1024.</p>':''}
+  else{var q=quote(o.prix,o.poids,o.promo);
+    body='<div class="split" style="gap:28px"><section class="card" aria-label="Avancement" style="gap:22px"><div class="row between"><h2 style="font-size:28px">Commande '+esc(o.num)+'</h2><span class="tag fill">'+esc(STATUTS[o.st])+'</span></div><ol class="track">'
+    +STATUTS.map(function(t,i){var cls=i<o.st?'done':(i===o.st?'now':'todo');return '<li class="'+cls+'"><div class="rail"><span class="dot"></span>'+(i<STATUTS.length-1?'<span class="line"></span>':'')+'</div><div style="padding-bottom:16px"><div class="t">'+t+'</div><div class="muted">'+NOTES[i]+'</div></div></li>'}).join('')+'</ol></section>'
+    +'<div class="stack" style="gap:20px"><section class="card" aria-label="Contenu de la commande"><h3>Votre panier</h3><ul class="plain" style="border-bottom:1px solid var(--trait)">'+o.items.map(function(it){var d=[it.taille&&('Taille '+esc(it.taille)),esc(it.couleur),'× '+it.qty].filter(Boolean).join(' · ');return '<li style="border-top:1px solid var(--trait);padding:12px 0"><div style="font-weight:600">'+esc(it.brand)+(it.desc?' · '+esc(it.desc):'')+'</div><div class="muted">'+d+'</div></li>'}).join('')+'</ul></section>'
+    +'<section class="dark-block stack" aria-label="Devis" style="gap:14px"><h2 style="font-size:28px">Votre devis</h2>'+(o.st===0?'<p class="muted">Votre devis est en préparation. Il apparaîtra ici dès qu\'il sera prêt.</p>':'<dl>'+kv('Articles',cad(q.prix))+kv('Frais de service',cad(q.service-q.remise))+kv('Taxes canadiennes',cad(q.taxes))+kv('Expédition',cad(q.ship))+kv('Total',cad(q.total)+' · '+fcfa(q.fcfa),'total')+'</dl><p class="muted">'+(o.st===1?'Paiement : [MODES DE PAIEMENT À PRÉCISER]. L\'achat est lancé dès que le paiement est validé.':'Paiement reçu. Merci.')+'</p>')+'</section>'
+    +'<section class="card" aria-label="Expédition et retrait"><h3>Expédition et retrait</h3><dl style="border-bottom:1px solid var(--trait)">'+kv('Départ du Canada',esc(o.depart))+kv('Lieu de retrait','[À PRÉCISER]')+'</dl><p class="note'+(o.st===6?' good':'')+'">'+(o.st===6?'Votre colis est disponible. Votre NIP de retrait vous a été envoyé sur WhatsApp.':'Votre NIP de retrait vous est envoyé sur WhatsApp dès que le colis est disponible. Ne le partagez avec personne.')+'</p>'+waBtn2('Une question sur cette commande','sm')+'</section></div></div>'}
+  return '<section class="wrap sec stack" style="padding-top:56px;gap:32px">'+head('Suivi de commande','Où en est mon colis ?','Entrez le numéro de commande reçu sur WhatsApp.')
+  +'<form id="suivi-form" class="row" style="align-items:flex-end;max-width:620px"><label class="f" for="su-num" style="flex:1 1 260px"><span>Numéro de commande</span><input class="in" id="su-num" type="text" placeholder="TON-1024" value="'+esc(UI.suivi)+'"></label><button class="btn dark" type="submit">'+ico('search')+'Rechercher</button></form>'+body+'</section>'}
+
+function vBonsPlans(){return '<section class="wrap sec stack" style="padding-top:56px;gap:36px">'+head('Bons plans du Canada','Les promotions que je repère pour vous','Soldes, ventes privées et offres du moment dans les enseignes canadiennes. Ajoutez un bon plan à votre panier en un geste.')
+  +(S.deals.length?'<div class="grid g3">'+S.deals.map(dealCard).join('')+'</div>':'<p class="note">Aucun bon plan pour le moment. Revenez bientôt.</p>')+'<p class="muted">Les prix et les stocks changent vite. Chaque bon plan est confirmé par un devis avant paiement.</p></section>'}
+
+function vDeparts(){return '<section class="wrap sec stack" style="padding-top:56px;gap:36px">'+head('Calendrier des départs','Prochaines expéditions vers la Côte d\'Ivoire','Consultez les dates, commandez avant la date limite et réservez une place pour votre colis.')
+  +'<div class="stack">'+S.departs.map(function(d,i){var r=!!S.reserved[d.id];var left=d.places-(r?1:0);
+    return '<article class="line-item"><div class="grow stack" style="gap:2px"><span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)">'+(i===0?'Prochain départ':'Départ à venir')+'</span><span class="big-date">'+esc(d.date)+'</span></div><dl class="row" style="flex:2 1 320px;gap:10px 34px;font-size:15px"><div><dt class="muted">Date limite de commande</dt><dd style="margin:0;font-weight:600">'+esc(d.limite)+'</dd></div><div><dt class="muted">Arrivée estimée à Abidjan</dt><dd style="margin:0;font-weight:600">'+esc(d.arrivee)+'</dd></div><div><dt class="muted">Places restantes</dt><dd style="margin:0;font-weight:600">'+left+'</dd></div></dl>'
+    +(r?'<button class="btn dark" type="button" aria-pressed="true" data-act="reserve" data-id="'+d.id+'">'+ico('check')+'Place réservée · Annuler</button>':'<button class="btn primary" type="button" aria-pressed="false" data-act="reserve" data-id="'+d.id+'">'+ico('cal')+'Réserver une place</button>')+'</article>'}).join('')
+  +'</div><p class="muted" style="max-width:640px">Une réservation garde une place pour votre colis sur ce départ. Elle est confirmée une fois votre commande payée avant la date limite.</p></section>'}
+
+function vRecherche(){
+  if(UI.rechercheSent)return '<section class="wrap sec stack" style="max-width:760px;gap:22px;align-items:flex-start"><p class="eyebrow">Recherche lancée</p><h1 style="font-size:clamp(36px,4.6vw,60px)">C\'est noté, je cherche votre article.</h1><p class="lead">Je reviens vers vous sur WhatsApp avec ce que j\'ai trouvé, photos et prix à l\'appui.</p><button class="btn" type="button" data-act="recherche-again">Chercher un autre article</button></section>';
+  function grp(n,t,sub,body){return '<div class="item" role="group" aria-label="'+t+'"><div class="it-head"><span class="it-n">'+n+'</span><div class="it-t"><strong>'+t+'</strong><span>'+sub+'</span></div></div><div class="it-body">'+body+'</div></div>'}
+  return '<section class="wrap sec" style="padding-top:56px"><form id="recherche-form" novalidate><div class="row" style="align-items:flex-start;gap:44px"><div class="stack" style="flex:999 1 520px;min-width:0;gap:22px">'+head('Trouve-moi cet article','Vous l\'avez vu, je le trouve','Pas de lien, pas de marque ? Envoyez une photo ou une description. Je cherche l\'article au Canada.')
+  +grp(1,'L\'article','Une photo, une capture d\'écran ou quelques mots suffisent',
+    '<label class="drop" for="r-photo" id="r-drop"><span class="ic-wrap">'+ico('camera')+'</span><span class="drop-t"><strong>Ajoutez une photo ou une capture d\'écran</strong><span>Touchez ici pour choisir, ou glissez vos images</span></span><input class="vh" id="r-photo" type="file" accept="image/*" multiple></label><div class="previews" id="r-prev" aria-live="polite"></div>'
+    +'<label class="f" for="r-desc"><span>Description de l\'article</span><textarea class="in" id="r-desc" rows="4" placeholder="Type d\'article, matière, détails, où vous l\'avez vu…"></textarea></label>')
+  +grp(2,'Vos préférences','Facultatif, mais cela m\'aide à viser juste',
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:18px"><label class="f" for="r-taille"><span>Taille</span><input class="in" id="r-taille" type="text" placeholder="M, 38, 42…"></label><label class="f" for="r-couleur"><span>Couleur</span><input class="in" id="r-couleur" type="text" placeholder="Noir, beige…"></label><label class="f" for="r-budget"><span>Budget maximum</span><input class="in" id="r-budget" type="text" placeholder="En F CFA ou en $ CA"></label></div>')
+  +grp(3,'Vos coordonnées','Je vous réponds sur WhatsApp',
+    '<div class="grid g2"><label class="f" for="r-nom"><span>Nom complet</span><input class="in" id="r-nom" type="text" autocomplete="name"></label><label class="f" for="r-tel"><span>Numéro WhatsApp</span><input class="in" id="r-tel" type="tel" placeholder="+225…"></label></div>')
+  +(UI.msg?'<p class="note bad" role="alert">'+esc(UI.msg)+'</p>':'')+'<div class="row"><button class="btn primary" type="submit">'+ico('search')+'Lancer la recherche'+ico('arrow','arrow')+'</button><span class="muted">Aucun paiement à cette étape.</span></div></div>'
+  +'<aside class="cart-sum aside" style="flex:1 1 320px"><div class="cs-head"><span class="ic-wrap">'+ico('search')+'</span><div><h2>Comment je cherche</h2><p>Trois étapes, sans engagement</p></div></div><ol class="how"><li><span class="cs-n">1</span><div><strong>Je cherche</strong><span>Dans les enseignes canadiennes, en ligne et en boutique.</span></div></li><li><span class="cs-n">2</span><div><strong>Je vous propose</strong><span>Sur WhatsApp, avec photos et prix.</span></div></li><li><span class="cs-n">3</span><div><strong>Vous choisissez</strong><span>L\'article rejoint votre panier, puis vous recevez un devis.</span></div></li></ol><ul class="cs-trust"><li>'+ico('shield')+'Recherche sans engagement</li><li>'+ico('chat')+'Réponse directe sur WhatsApp</li></ul><a class="cs-sim" href="#panier">'+ico('link')+'J\'ai déjà le lien de l\'article'+ico('arrow')+'</a></aside></div></form></section>'}
+
+function vFidelite(){var tel=UI.fidTel.trim(),n=0;if(tel)S.orders.forEach(function(o){if(o.tel.replace(/\s/g,'')===tel.replace(/\s/g,'')&&o.st>=2)n++});var on=n%5,digits=tel.replace(/\D/g,'');
+  return '<section class="wrap sec stack" style="padding-top:56px;gap:36px">'+head('Fidélité et parrainage','Merci de revenir, merci de recommander','Les clients réguliers sont récompensés, tout comme ceux qui parlent de mes services autour d\'eux.')
+  +'<form id="fid-form" class="row" style="align-items:flex-end;max-width:620px"><label class="f" for="f-tel" style="flex:1 1 260px"><span>Votre numéro WhatsApp</span><input class="in" id="f-tel" type="tel" placeholder="+225 01 00 00 00 01" value="'+esc(UI.fidTel)+'"></label><button class="btn dark" type="submit">Voir ma carte</button></form>'
+  +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))"><section class="card" style="gap:18px"><p class="eyebrow">Programme de fidélité</p><h2 style="font-size:32px">Chaque commande compte</h2><div class="dark-block stack" style="gap:14px"><span class="serif" style="font-size:22px">Ma carte TON</span><div class="meter" role="img" aria-label="'+on+' commandes sur 5">'+[0,1,2,3,4].map(function(i){return '<span'+(i<on?' class="on"':'')+'></span>'}).join('')+'</div><span class="muted">'+(tel?(n+' commande'+(n>1?'s':'')+' payée'+(n>1?'s':'')+'. Encore '+(5-on)+' avant votre prochaine récompense.'):'Entrez votre numéro pour voir vos commandes. Essayez +225 01 00 00 00 01.')+'</span></div><dl style="border-bottom:1px solid var(--trait)">'+kv('À la 5e commande','[RÉCOMPENSE À DÉFINIR]')+kv('À la 10e commande','[RÉCOMPENSE À DÉFINIR]')+'</dl></section>'
+  +'<section class="stack" style="background:var(--beige);padding:32px;gap:18px;align-items:flex-start"><p class="eyebrow">Parrainage</p><h2 style="font-size:32px">Recommandez-moi, je vous remercie</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--texte)"><li>Partagez votre code personnel à vos proches.</li><li>Votre filleul l\'indique à sa première commande.</li><li>Commande payée : vous recevez [RÉCOMPENSE À DÉFINIR].</li></ol><div class="row between" style="align-self:stretch;background:var(--papier);border:1px dashed var(--doux);padding:20px"><div class="stack" style="gap:0"><span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)">Votre code</span><span class="code">'+(digits.length>=4?'TON-'+digits.slice(-4):'— — — —')+'</span></div><button class="btn dark sm" type="button" data-act="copy" data-id="'+(digits.length>=4?'TON-'+digits.slice(-4):'')+'"'+(digits.length>=4?'':' disabled')+'>'+ico('copy')+'Copier mon code</button></div><p class="muted" id="copy-msg" aria-live="polite">'+(digits.length>=4?'':'Votre code apparaît quand vous entrez votre numéro.')+'</p></section></div></section>'}
+
+function vAdmin(){var paid=S.orders.filter(function(o){return o.st>=2});var ca=0,ben=0;paid.forEach(function(o){var q=quote(o.prix,o.poids,o.promo);ca+=q.total;ben+=q.service-q.remise});
+  var tabs=[['commandes','Commandes','box'],['devis','Devis et paiements','receipt'],['clients','Clients','users'],['expeditions','Expéditions et NIP','plane'],['bonsplans','Bons plans','tag'],['promos','Codes promo','percent'],['tarifs','Tarifs','sliders']];
+  var body='';
+  if(UI.tab==='commandes')body=S.orders.map(function(o){return '<article class="line-item"><div class="grow"><div style="font-weight:600">'+esc(o.num)+' · '+esc(o.nom)+'</div><div class="muted">'+o.items.map(function(i){return esc(i.brand)+(i.desc?' '+esc(i.desc):'')+' ×'+i.qty}).join(', ')+' · départ du '+esc(o.depart)+'</div></div><span class="tag'+(o.st===6?' ok':'')+'">'+esc(STATUTS[o.st])+'</span>'+(o.st>0&&o.st<6?'<button class="btn sm" type="button" data-act="next" data-id="'+esc(o.num)+'">Étape suivante</button>':'')+(o.st===0?'<button class="btn sm" type="button" data-act="tab" data-id="devis">Préparer le devis</button>':'')+'</article>'}).join('');
+  if(UI.tab==='devis')body=S.orders.map(function(o){var q=quote(o.prix,o.poids,o.promo);
+    return '<article class="line-item"><div class="grow"><div style="font-weight:600">'+esc(o.num)+' · '+esc(o.nom)+'</div><div class="muted">'+(o.st>=2?'Payé':(o.st===1?'En attente de paiement':'Devis à préparer'))+(o.promo?' · code '+esc(o.promo):'')+'</div></div>'
+    +(o.st===0?'<label class="f" for="dp-'+o.num+'" style="width:150px"><span>Articles ($ CA)</span><input class="in" id="dp-'+o.num+'" type="text" inputmode="decimal" value="'+(o.prix||'')+'" data-order="'+o.num+'" data-k="prix"></label><label class="f" for="dw-'+o.num+'" style="width:120px"><span>Poids (kg)</span><input class="in" id="dw-'+o.num+'" type="text" inputmode="decimal" value="'+(o.poids||'')+'" data-order="'+o.num+'" data-k="poids"></label>':'')
+    +'<div style="text-align:right"><div style="font-weight:600;font-variant-numeric:tabular-nums">'+cad(q.total)+'</div><div class="muted">'+fcfa(q.fcfa)+'</div></div>'
+    +(o.st===0?'<button class="btn dark sm" type="button" data-act="send-quote" data-id="'+o.num+'">Envoyer le devis</button>':'')+(o.st===1?'<button class="btn dark sm" type="button" data-act="next" data-id="'+o.num+'">Valider le paiement</button>':'')+'</article>'}).join('');
+  if(UI.tab==='clients'){var seen={},list=[];S.orders.forEach(function(o){if(!seen[o.tel]){seen[o.tel]={nom:o.nom,tel:o.tel,ville:o.ville,nb:0};list.push(seen[o.tel])}seen[o.tel].nb++});
+    body=list.map(function(c){return '<article class="line-item"><span class="grow" style="font-weight:600">'+esc(c.nom)+'</span><span>'+esc(c.tel)+'</span><span>'+esc(c.ville)+'</span><span class="tag">'+c.nb+' commande'+(c.nb>1?'s':'')+'</span></article>'}).join('')
+    +(S.recherches.length?'<h3 style="margin-top:16px">Demandes « Trouve-moi cet article »</h3>'+S.recherches.map(function(r){return '<article class="line-item"><div class="grow"><div style="font-weight:600">'+esc(r.nom)+' · '+esc(r.tel)+'</div><div class="muted">'+esc(r.desc)+'</div></div></article>'}).join(''):'')}
+  if(UI.tab==='expeditions')body='<p class="muted">Générez un NIP pour chaque colis expédié. Le client le présente au retrait.</p>'+S.orders.filter(function(o){return o.st>=4}).map(function(o){return '<article class="line-item"><div class="grow"><div style="font-weight:600">'+esc(o.num)+' · '+esc(o.nom)+'</div><div class="muted">'+esc(STATUTS[o.st])+' · départ du '+esc(o.depart)+'</div></div><span class="nip" aria-live="polite">'+(o.nip?esc(o.nip):'— — — —')+'</span><button class="btn sm" type="button" data-act="nip" data-id="'+o.num+'">'+(o.nip?'Nouveau NIP':'Générer un NIP')+'</button></article>'}).join('')
+    +'<h3 style="margin-top:16px">Ajouter un départ</h3><form id="dep-form" class="line-item" style="align-items:flex-end"><label class="f" for="nd-date" style="flex:1 1 170px"><span>Date du départ</span><input class="in" id="nd-date" type="text" placeholder="6 mars 2027"></label><label class="f" for="nd-lim" style="flex:1 1 170px"><span>Date limite</span><input class="in" id="nd-lim" type="text" placeholder="27 février 2027"></label><label class="f" for="nd-arr" style="flex:1 1 170px"><span>Arrivée estimée</span><input class="in" id="nd-arr" type="text" placeholder="16 mars 2027"></label><label class="f" for="nd-pl" style="width:110px"><span>Places</span><input class="in" id="nd-pl" type="text" inputmode="numeric" placeholder="20"></label><button class="btn dark sm" type="submit">Ajouter</button></form>'
+    +S.departs.map(function(d){return '<article class="line-item"><span class="grow" style="font-weight:600">'+esc(d.date)+'</span><span class="muted">Limite '+esc(d.limite)+' · '+d.places+' places</span><button class="btn sm" type="button" data-act="dep-del" data-id="'+d.id+'">Retirer</button></article>'}).join('');
+  if(UI.tab==='bonsplans')body='<form id="deal-form" class="line-item" style="align-items:flex-end"><label class="f" for="nb-brand" style="width:170px"><span>Enseigne</span><select class="in" id="nb-brand">'+BRANDS.map(function(b){return '<option>'+b+'</option>'}).join('')+'</select></label><label class="f" for="nb-titre" style="flex:2 1 220px"><span>Offre</span><input class="in" id="nb-titre" type="text" placeholder="Cyber Monday sur les baskets"></label><label class="f" for="nb-promo" style="width:130px"><span>Prix promo ($)</span><input class="in" id="nb-promo" type="text" inputmode="decimal"></label><label class="f" for="nb-prix" style="width:130px"><span>Prix habituel ($)</span><input class="in" id="nb-prix" type="text" inputmode="decimal"></label><label class="f" for="nb-fin" style="flex:1 1 160px"><span>Valable jusqu\'au</span><input class="in" id="nb-fin" type="text" placeholder="30 novembre 2026"></label><button class="btn dark sm" type="submit">Publier</button></form>'
+    +S.deals.map(function(d){return '<article class="line-item"><div class="grow"><div style="font-weight:600">'+esc(d.brand)+' · '+esc(d.titre)+'</div><div class="muted">'+cad(d.promo)+' au lieu de '+cad(d.prix)+' · jusqu\'au '+esc(d.fin)+'</div></div><button class="btn sm" type="button" data-act="deal-del" data-id="'+d.id+'">Retirer</button></article>'}).join('');
+  if(UI.tab==='promos')body='<p class="muted">Un code promo réduit vos frais de service. Les clients l\'entrent dans le simulateur.</p><form id="promo-form" class="line-item" style="align-items:flex-end"><label class="f" for="np-code" style="flex:1 1 200px"><span>Code</span><input class="in" id="np-code" type="text" autocapitalize="characters" placeholder="NOEL15"></label><label class="f" for="np-pct" style="width:170px"><span>Réduction (%)</span><input class="in" id="np-pct" type="text" inputmode="decimal" placeholder="15"></label><button class="btn dark sm" type="submit">Créer le code</button></form>'
+    +S.promos.map(function(p){return '<article class="line-item"><span class="grow nip" style="font-size:22px;letter-spacing:.08em">'+esc(p.code)+'</span><span class="tag">−'+dec(p.pct)+' % sur les frais de service</span><button class="btn sm" type="button" data-act="promo-del" data-id="'+esc(p.code)+'">Supprimer</button></article>'}).join('');
+  if(UI.tab==='tarifs'){var t=S.tarifs;body='<form id="tarif-form" class="stack" style="gap:12px;max-width:620px">'+[['service','Frais de service (%)'],['taxes','Taxes canadiennes (%)'],['kg','Expédition ($ CA par kg)'],['fx','Taux de change (F CFA pour 1 $ CA)']].map(function(r){return '<label class="line-item" for="tf-'+r[0]+'" style="font-weight:600;font-size:15px"><span>'+r[1]+'</span><input class="in" id="tf-'+r[0]+'" type="text" inputmode="decimal" value="'+dec(t[r[0]])+'" style="width:160px;text-align:right"></label>'}).join('')+'<button class="btn dark" type="submit" style="align-self:flex-start">Enregistrer les tarifs</button>'+(UI.msg?'<p class="note good" role="status">'+esc(UI.msg)+'</p>':'')+'<p class="muted">Ces valeurs alimentent le simulateur, les devis et la page d\'accueil.</p></form>'}
+  return '<section class="admin-top"><div class="wrap row between" style="padding-top:28px;padding-bottom:28px"><div class="stack" style="gap:4px"><span style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sur-brun-doux)">Espace privé de Samira</span><h1 style="font-size:clamp(30px,4vw,44px)">Tableau de bord</h1></div><span class="muted" style="color:var(--sur-brun-doux);max-width:340px">Sur le site final, cet espace est protégé par un mot de passe.</span></div></section>'
+  +'<section class="wrap stack" style="padding-top:32px;padding-bottom:80px;gap:24px"><div class="row" style="align-items:stretch">'+stat("Chiffre d'affaires",cad(ca))+stat('Bénéfices (frais de service)',cad(ben))+stat('Commandes en cours',S.orders.filter(function(o){return o.st>0&&o.st<6}).length)+stat('Devis à préparer',S.orders.filter(function(o){return o.st===0}).length)+'</div>'
+  +'<div class="tabs" role="group" aria-label="Rubriques">'+tabs.map(function(t){return '<button type="button" aria-pressed="'+(UI.tab===t[0])+'" data-act="tab" data-id="'+t[0]+'">'+ico(t[2])+t[1]+'</button>'}).join('')+'</div><div class="stack" style="gap:12px">'+body+'</div></section>'}
+function stat(l,v){return '<div class="card stat" style="gap:6px"><span class="l">'+l+'</span><span class="v">'+v+'</span></div>'}
+
+/* ---------- rendu ---------- */
+var app=document.getElementById('app'),nav=document.getElementById('nav'),burger=document.getElementById('burger');
+var VIEWS={accueil:vAccueil,panier:vPanier,simulateur:vSimulateur,suivi:vSuivi,'bons-plans':vBonsPlans,departs:vDeparts,recherche:vRecherche,fidelite:vFidelite,admin:vAdmin};
+var lastCount=-1,cartEl=document.getElementById('cart-link'),menuEl=document.getElementById('menu'),menuList=document.getElementById('menu-list');
+function renderNav(){var r=route(),n=cartCount(),bump=lastCount>=0&&n!==lastCount;lastCount=n;
+  nav.innerHTML=TOP.map(function(p){return '<a href="#'+p[0]+'"'+(p[0]===r?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join('');
+  cartEl.innerHTML=ico('bag')+'<span class="cl">Mon panier</span><span class="badge'+(bump?' bump':'')+'">'+n+'</span>';cartEl.setAttribute('aria-label','Mon panier, '+n+' article'+(n>1?'s':''));
+  menuList.innerHTML=MENU.map(function(p,i){return '<li'+(TOP.some(function(t){return t[0]===p[0]})?' class="dup"':'')+' style="animation-delay:'+(60+i*45)+'ms"><a href="#'+p[0]+'"'+(p[0]===r?' aria-current="page"':'')+'><span class="mn"></span><span class="ml">'+p[1]+'</span><span class="md">'+p[2]+'</span></a></li>'}).join('')}
+function setMenu(open){if(open)menuEl.style.top=Math.max(0,Math.round(document.querySelector('header.site').getBoundingClientRect().bottom))+'px';menuEl.hidden=!open;burger.setAttribute('aria-expanded',String(open));burger.querySelector('.burger-l').textContent=open?'Fermer':'Menu';burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');document.body.classList.toggle('menu-open',open);if(open){var f=menuList.querySelector('a');if(f)f.focus({preventScroll:true})}}
+menuList.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+document.getElementById('menu').addEventListener('click',function(e){if(e.target.closest('.menu-foot a'))setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menuEl.hidden){setMenu(false);burger.focus()}});
+var lastRoute='';
+function render(){var r=route(),fresh=r!==lastRoute;lastRoute=r;app.innerHTML='<div class="view'+(fresh?' enter':'')+'">'+VIEWS[r]()+'</div>';renderNav();paintWa();if(fresh)reveal()}
+var io=null;
+function reveal(){if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('shown');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  var els=app.querySelectorAll('.card,.deal,ol.steps li,.line-item,.sec h2,.brown ul.plain li,dl>.kv'),vh=window.innerHeight,batch=[];
+  for(var i=0;i<els.length;i++){var el=els[i];if(el.getBoundingClientRect().top>vh*0.92){el.classList.add('rv');var sib=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(sib,5)*70+'ms';io.observe(el);batch.push(el)}}
+  setTimeout(function(){batch.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('shown')})},1200);
+}
+var toastEl=document.getElementById('toast'),toastT;
+function toast(m){toastEl.innerHTML=ico('check')+'<span>'+esc(m)+'</span>';toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2600)}
+var root=document.documentElement,themeBtn=document.getElementById('theme');
+function isDark(){return root.getAttribute('data-theme')==='dark'}
+function paintTheme(){var d=isDark();themeBtn.innerHTML=ico(d?'sun':'moon');themeBtn.setAttribute('aria-label',d?'Passer en mode clair':'Passer en mode sombre')}
+var st=null;try{st=localStorage.getItem('ton-theme')}catch(e){}
+root.setAttribute('data-theme',st==='dark'?'dark':'light');
+paintTheme();
+themeBtn.addEventListener('click',function(){var next=isDark()?'light':'dark';root.classList.add('theming');root.setAttribute('data-theme',next);try{localStorage.setItem('ton-theme',next)}catch(e){}paintTheme();setTimeout(function(){root.classList.remove('theming')},350)});
+(function(){var intro=document.getElementById('ton-intro');if(!intro)return;
+  var unboot=function(){document.body.classList.remove('boot')};
+  var fermer=function(){if(intro.parentNode)intro.parentNode.removeChild(intro)};
+  var seen=false;try{var cle='ton.personal-shopper.ouverture.v1';seen=!!sessionStorage.getItem(cle);sessionStorage.setItem(cle,'1')}catch(e){}
+  if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){fermer();unboot();return}
+  intro.addEventListener('click',function(e){e.preventDefault();fermer();unboot()});
+  intro.addEventListener('animationend',function(e){if(e.target===intro&&e.animationName==='ton-rideau')fermer()});
+  setTimeout(function(){fermer();unboot()},3600);
+})();
+var hdr=document.querySelector('header.site');
+window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>8)},{passive:true});
+Array.prototype.forEach.call(document.querySelectorAll('[data-ico]'),function(el){el.insertAdjacentHTML('afterbegin',ico(el.getAttribute('data-ico')))});
+function go(h){if(route()===h){render();window.scrollTo(0,0)}else location.hash=h}
+window.addEventListener('hashchange',function(){UI.msg='';setMenu(false);render();window.scrollTo(0,0)});
+burger.addEventListener('click',function(){setMenu(menuEl.hidden)});
+var waBtn=document.getElementById('wa-btn'),waPop=document.getElementById('wa-pop');
+waBtn.addEventListener('click',function(){waPop.hidden=!waPop.hidden;waBtn.setAttribute('aria-expanded',String(!waPop.hidden))});
+
+function cartItem(id){id=Number(id);for(var i=0;i<UI.cart.length;i++)if(UI.cart[i].id===id)return UI.cart[i];return null}
+app.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+  if(d.item){var it=cartItem(d.item);if(it){it[d.k]=t.value;var as=document.getElementById('cart-aside');if(as)as.innerHTML=asideHTML();var ib=document.getElementById('ib-'+it.id),is=document.getElementById('is-'+it.id);if(ib)ib.textContent=it.brand;if(is)is.textContent=[it.desc,it.taille&&('Taille '+it.taille),it.couleur].filter(Boolean).join(' · ')||'Collez le lien, puis précisez taille et couleur'}}
+  else if(d.client){UI.client[d.client]=t.value}
+  else if(d.sim){UI.sim[d.sim]=t.value;var out=document.getElementById('sim-out');if(out)out.innerHTML=simOut()}
+  else if(d.order){var o=findOrder(d.order);if(o)o[d.k]=num(t.value)}
+});
+function showPrev(files){var box=document.getElementById('r-prev');if(!box||!files)return;box.innerHTML='';Array.prototype.slice.call(files,0,6).forEach(function(f){if(!/^image\//.test(f.type))return;try{var im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='Photo jointe : '+f.name;box.appendChild(im)}catch(err){}})}
+['dragover','dragleave','drop'].forEach(function(ev){app.addEventListener(ev,function(e){var z=e.target.closest&&e.target.closest('.drop');if(!z)return;e.preventDefault();z.classList.toggle('over',ev==='dragover');if(ev==='drop'&&e.dataTransfer)showPrev(e.dataTransfer.files)})});
+app.addEventListener('change',function(e){var t=e.target,d=t.dataset;
+  if(t.id==='r-photo'){showPrev(t.files);return}
+  if(d.photo){var it=cartItem(d.photo);var f=t.files&&t.files[0];if(it&&f){try{it.photo=URL.createObjectURL(f)}catch(err){}render()}}
+  
+  else if(d.order){save();render()}
+});
+app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,id=b.dataset.id,it,o;
+  switch(a){
+    case 'add':UI.cart.push(blank());render();toast('Article ajouté au panier');break;
+    case 'remove':UI.cart=UI.cart.filter(function(x){return x.id!==Number(id)});render();break;
+    case 'less':it=cartItem(id);if(it){it.qty=Math.max(1,it.qty-1);render()}break;
+    case 'more':it=cartItem(id);if(it){it.qty++;render()}break;
+    case 'deal-add':var d=S.deals.filter(function(x){return x.id===Number(id)})[0];if(d){var first=UI.cart[0];if(UI.cart.length===1&&!first.lien&&!first.desc)UI.cart=[];UI.cart.push(blank(d.brand,d.titre));UI.lastOrder=null;go('panier');toast('Bon plan ajouté à votre panier')}break;
+    case 'new-cart':UI.lastOrder=null;UI.cart=[blank()];render();window.scrollTo(0,0);break;
+    case 'track':UI.suivi=id;UI.suiviTried=true;go('suivi');break;
+    case 'reserve':S.reserved[id]=!S.reserved[id];save();render();toast(S.reserved[id]?'Place réservée sur ce départ':'Réservation annulée');break;
+    case 'recherche-again':UI.rechercheSent=false;render();break;
+    case 'copy':var m=document.getElementById('copy-msg');try{navigator.clipboard.writeText(id).then(function(){if(m)m.textContent='Code copié. Partagez-le à vos proches.'},function(){if(m)m.textContent='Copiez votre code : '+id})}catch(err){if(m)m.textContent='Copiez votre code : '+id}break;
+    case 'tab':UI.tab=id;UI.msg='';render();break;
+    case 'next':o=findOrder(id);if(o&&o.st<6){o.st++;save();render();toast(o.num+' : '+STATUTS[o.st])}break;
+    case 'send-quote':o=findOrder(id);if(o&&o.prix>0){o.st=1;save();render();toast('Devis envoyé pour '+o.num)}else{toast('Entrez d\'abord le prix des articles')}break;
+    case 'nip':o=findOrder(id);if(o){o.nip=String(Math.floor(1000+Math.random()*9000));save();render();toast('NIP généré pour '+o.num)}break;
+    case 'deal-del':S.deals=S.deals.filter(function(x){return x.id!==Number(id)});save();render();break;
+    case 'dep-del':S.departs=S.departs.filter(function(x){return x.id!==Number(id)});save();render();break;
+    case 'promo-del':S.promos=S.promos.filter(function(x){return x.code!==id});save();render();break;
+  }
+});
+function val(id){var el=document.getElementById(id);return el?el.value.trim():''}
+app.addEventListener('submit',function(e){e.preventDefault();var f=e.target.id;
+  if(f==='cart-form'){var c=UI.client;var filled=UI.cart.filter(function(x){return x.lien.trim()||x.desc.trim()});
+    if(!filled.length){UI.msg='Ajoutez le lien ou le nom d\'au moins un article.';render();return}
+    if(!c.nom.trim()||!c.tel.trim()){UI.msg='Indiquez votre nom et votre numéro WhatsApp pour recevoir le devis.';render();return}
+    var o={num:'TON-'+(S.seq++),nom:c.nom.trim(),tel:c.tel.trim(),ville:c.ville.trim(),depart:c.depart||(S.departs[0]?S.departs[0].date:''),st:0,prix:0,poids:0,promo:UI.sim.code&&promoPct(UI.sim.code)?UI.sim.code.trim().toUpperCase():'',nip:'',items:filled.map(function(x){return{brand:x.brand,desc:x.desc,taille:x.taille,couleur:x.couleur,qty:x.qty}})};
+    S.orders.unshift(o);save();UI.lastOrder=o;UI.cart=[blank()];UI.msg='';render();window.scrollTo(0,0)}
+  else if(f==='suivi-form'){UI.suivi=val('su-num');UI.suiviTried=true;render()}
+  else if(f==='recherche-form'){if(!val('r-desc')||!val('r-tel')){UI.msg='Décrivez l\'article et indiquez votre numéro WhatsApp.';render();return}S.recherches.unshift({nom:val('r-nom')||'Sans nom',tel:val('r-tel'),desc:val('r-desc')});save();UI.msg='';UI.rechercheSent=true;render();window.scrollTo(0,0)}
+  else if(f==='fid-form'){UI.fidTel=val('f-tel');render()}
+  else if(f==='promo-form'){var code=val('np-code').toUpperCase().replace(/\s/g,''),pct=num(val('np-pct'));if(code&&pct>0&&pct<=100){S.promos=S.promos.filter(function(p){return p.code!==code});S.promos.unshift({code:code,pct:pct});save();render();toast('Code '+code+' créé')}}
+  else if(f==='deal-form'){var pr=num(val('nb-promo')),px=num(val('nb-prix'));if(val('nb-titre')&&pr>0&&px>=pr){S.deals.unshift({id:Date.now(),brand:val('nb-brand'),titre:val('nb-titre'),promo:pr,prix:px,fin:val('nb-fin')||'épuisement des stocks'});save();render();toast('Bon plan publié')}}
+  else if(f==='dep-form'){if(val('nd-date')){S.departs.push({id:Date.now(),date:val('nd-date'),limite:val('nd-lim')||'à confirmer',arrivee:val('nd-arr')||'à confirmer',places:Math.round(num(val('nd-pl')))||10});save();render()}}
+  else if(f==='tarif-form'){['service','taxes','kg','fx'].forEach(function(k){var v=num(val('tf-'+k));if(v>0||k!=='fx')S.tarifs[k]=v});save();UI.msg='Tarifs enregistrés.';render()}
+});
+render();
+})();
+</script>
+</body>
+</html>
