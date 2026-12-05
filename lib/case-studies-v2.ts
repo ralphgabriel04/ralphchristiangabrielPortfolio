@@ -564,6 +564,80 @@ const kimEn: CaseStudyV2 = {
   ],
 };
 
+const tonFr: CaseStudyV2 = {
+  modes: ["recruiter", "business"],
+  identity: {
+    valueProp: "Une plateforme de commandes officielle pour une personal shopper au Canada qui sert des clients en Côte d'Ivoire, pour sortir les commandes de WhatsApp.",
+    kind: "Mandat client",
+    domain: "Commandes multi-marques · Canada vers Côte d'Ivoire",
+    maturity: "prototype",
+    maturityLabel: "Prototype en validation",
+    period: "2026",
+    role: "Freelance · Design, prototypage & relation client",
+    market: "Clients en Côte d'Ivoire · expéditions vers Abidjan",
+    platforms: ["Web · mobile d'abord · clair/sombre"],
+    stack: ["Claude Design", "HTML/CSS/JS sans framework", "Données d'exemple dans le localStorage"],
+    updated: "2026-12-05",
+  },
+  sections: [
+    { id: "resume", title: "Résumé", modes: ["recruiter"], body: "Plateforme de commandes multi-marques pour TON Personal Shopper : panier par lien, simulateur de prix en $ CA et en F CFA, suivi de commande et tableau de bord privé. Un prototype navigable, itéré avec la cliente avant tout codage." },
+    { id: "client", title: "Le contexte", modes: ["recruiter", "business"], body: "Une personal shopper basée au Canada achète des articles (SHEIN, Zara, Nike, Dior, Sephora…) pour des clients en Côte d'Ivoire et les expédie à Abidjan. Tout passait par WhatsApp. D'autres comptes copiaient ses couleurs et son logo." },
+    { id: "mandat", title: "Le besoin", modes: ["recruiter", "business"], body: "Sortir les commandes de WhatsApp sans perdre les clients qui y vivent.", points: ["Centraliser les commandes sur un site officiel", "Renforcer la crédibilité", "Limiter l'usurpation", "Éviter de répondre à la main à chaque question de suivi"] },
+    { id: "solution", title: "Ce que j'ai conçu", modes: ["recruiter", "business"], body: "Un site navigable, côté clients et côté administration.", points: ["Panier multi-marques par lien", "Simulateur de prix dans les deux devises ($ CA et F CFA)", "Suivi de commande en cinq étapes", "Bons plans du Canada", "Calendrier des départs avec réservation", "« Trouve-moi cet article »", "Fidélité et parrainage", "Espace administrateur : commandes, devis, paiements, clients, expéditions, NIP de retrait, tarifs, codes promo, chiffre d'affaires"] },
+    { id: "design", title: "Choix de design", modes: ["recruiter", "business"], body: "Partir de ce que la cliente et ses clients ont déjà.", points: ["Identité de la cliente respectée : brun #3E2A1E, taupe #B89476, beige #EADCCB, crème #F7EFE6 et son logo", "Mobile d'abord", "Mode clair et sombre", "Bouton WhatsApp à message prérempli selon la page plutôt qu'une messagerie intégrée : les clients vivent déjà dans WhatsApp et cela ne coûte rien à la cliente"] },
+    { id: "demarche", title: "Démarche", modes: ["recruiter", "business"], body: "Valider avec la cliente avant d'écrire le code de production.", points: ["Appel de découverte", "Prototype navigable itéré avec la cliente avant tout codage", "Questionnaire de découverte", "Contrat de services", "Prototype conçu avec Claude ; l'animation d'ouverture vient d'un premier jet ChatGPT que j'ai intégré"] },
+    { id: "livrables", title: "État actuel", modes: ["recruiter", "business"], kind: "metrics", body: "Prototype en validation. Les données sont des exemples. Le site n'est pas encore en ligne." },
+    { id: "limites", title: "Limites", modes: ["recruiter", "business"], kind: "limits" },
+  ],
+  metrics: [
+    { label: "pages navigables + espace administrateur", value: "8", evidence: "implemented" },
+    { label: "étapes de suivi de commande", value: "5", evidence: "implemented" },
+    { label: "devises dans le simulateur ($ CA et F CFA)", value: "2", evidence: "implemented" },
+    { label: "prototype en ligne (démo)", value: "Live", evidence: "deployed" },
+  ],
+  limits: ["C'est un prototype en validation, pas encore un site en ligne.", "Les commandes, dates, promotions et tarifs sont des exemples ; les données restent dans le navigateur du visiteur.", "Dans la démo, le numéro WhatsApp de la cliente est masqué."],
+  links: [
+    { label: "Prototype en ligne", url: "/ton-personal-shopper/index.html", kind: "demo" },
+  ],
+};
+
+const tonEn: CaseStudyV2 = {
+  modes: ["recruiter", "business"],
+  identity: {
+    valueProp: "An official ordering platform for a Canada-based personal shopper serving clients in Côte d'Ivoire, to move orders out of WhatsApp.",
+    kind: "Client mandate",
+    domain: "Multi-brand ordering · Canada to Côte d'Ivoire",
+    maturity: "prototype",
+    maturityLabel: "Prototype in validation",
+    period: "2026",
+    role: "Freelance · Design, prototyping & client relations",
+    market: "Clients in Côte d'Ivoire · shipments to Abidjan",
+    platforms: ["Web · mobile first · light/dark"],
+    stack: ["Claude Design", "HTML/CSS/JS, no framework", "Sample data in localStorage"],
+    updated: "2026-12-05",
+  },
+  sections: [
+    { id: "resume", title: "Summary", modes: ["recruiter"], body: "Multi-brand ordering platform for TON Personal Shopper: link-based cart, CAD to CFA price simulator, order tracking and a private admin dashboard. A navigable prototype, iterated with the client before any coding." },
+    { id: "client", title: "Context", modes: ["recruiter", "business"], body: "A Canada-based personal shopper buys items (SHEIN, Zara, Nike, Dior, Sephora…) for clients in Côte d'Ivoire and ships them to Abidjan. Everything went through WhatsApp. Other accounts were copying her colours and logo." },
+    { id: "mandat", title: "The need", modes: ["recruiter", "business"], body: "Move orders out of WhatsApp without losing the clients who live there.", points: ["Centralize orders on an official site", "Build credibility", "Limit impersonation", "Stop answering every tracking question by hand"] },
+    { id: "solution", title: "What I designed", modes: ["recruiter", "business"], body: "A navigable site, for clients and for the admin.", points: ["Link-based multi-brand cart", "Price simulator in both currencies (CAD and CFA)", "Five-step order tracking", "Deals from Canada", "Departure calendar with booking", "\"Find me this item\"", "Loyalty and referrals", "Admin area: orders, quotes, payments, clients, shipments, pickup PINs, rates, promo codes, revenue"] },
+    { id: "design", title: "Design choices", modes: ["recruiter", "business"], body: "Start from what the client and her clients already have.", points: ["The client's identity kept: brown #3E2A1E, taupe #B89476, beige #EADCCB, cream #F7EFE6 and her logo", "Mobile first", "Light and dark mode", "A WhatsApp button with a message pre-filled for each page instead of a built-in chat: clients already live in WhatsApp and it costs the client nothing"] },
+    { id: "demarche", title: "Process", modes: ["recruiter", "business"], body: "Validate with the client before writing production code.", points: ["Discovery call", "Navigable prototype iterated with the client before any coding", "Discovery questionnaire", "Services contract", "Prototype designed with Claude; the opening animation comes from a first ChatGPT draft that I integrated"] },
+    { id: "livrables", title: "Current state", modes: ["recruiter", "business"], kind: "metrics", body: "Prototype in validation. The data are examples. The site is not live yet." },
+    { id: "limites", title: "Limits", modes: ["recruiter", "business"], kind: "limits" },
+  ],
+  metrics: [
+    { label: "navigable pages + admin area", value: "8", evidence: "implemented" },
+    { label: "order-tracking steps", value: "5", evidence: "implemented" },
+    { label: "currencies in the simulator (CAD and CFA)", value: "2", evidence: "implemented" },
+    { label: "prototype online (demo)", value: "Live", evidence: "deployed" },
+  ],
+  limits: ["It's a prototype in validation, not a live site yet.", "Orders, dates, promotions and rates are examples; the data stay in the visitor's browser.", "In the demo, the client's WhatsApp number is hidden."],
+  links: [
+    { label: "Live prototype", url: "/ton-personal-shopper/index.html", kind: "demo" },
+  ],
+};
+
 const boaFr: CaseStudyV2 = {
   modes: ["recruiter", "business"],
   identity: {
@@ -1803,6 +1877,7 @@ export const caseStudiesV2: Record<string, { fr: CaseStudyV2; en: CaseStudyV2 }>
   vibe: { fr: vibeFr, en: vibeEn },
   "centstep": { fr: wwFr, en: wwEn },
   "kim-dubois": { fr: kimFr, en: kimEn },
+  "ton-personal-shopper": { fr: tonFr, en: tonEn },
   "boa-traiteur": { fr: boaFr, en: boaEn },
   crcc: { fr: crccFr, en: crccEn },
   cantelcox: { fr: cantelcoxFr, en: cantelcoxEn },

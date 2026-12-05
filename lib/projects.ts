@@ -168,6 +168,27 @@ export const projects: Project[] = [
     media: { enabled: true, type: "video", src: "/media/kim-dubois.mp4" }
   },
   {
+    id: "ton-personal-shopper",
+    year: "2026",
+    status: { fr: "Prototype client · En validation", en: "Client prototype · In validation" },
+    name: "TON Personal Shopper",
+    pitch: {
+      fr: "Plateforme de commandes multi-marques pour une personal shopper au Canada qui sert des clients en Côte d'Ivoire : panier par lien, simulateur de prix en $ CA et en F CFA, suivi de commande et tableau de bord privé.",
+      en: "Multi-brand ordering platform for a Canada-based personal shopper serving clients in Côte d'Ivoire: link-based cart, CAD to CFA price simulator, order tracking and a private admin dashboard.",
+    },
+    tag: { fr: "Plateforme de commandes multi-marques · Prototype", en: "Multi-brand ordering platform · Prototype" },
+    stack: ["HTML", "CSS", "JavaScript", "Claude Design"],
+    summary: {
+      fr: "Une personal shopper basée au Canada achète des articles (SHEIN, Zara, Nike, Dior, Sephora…) pour des clients en Côte d'Ivoire et les expédie à Abidjan. Tout passait par WhatsApp, et d'autres comptes copiaient ses couleurs et son logo. Le besoin : centraliser les commandes sur un site officiel, renforcer la crédibilité, limiter l'usurpation et éviter de répondre à la main à chaque question de suivi. J'ai conçu un panier multi-marques par lien, un simulateur de prix dans les deux devises, un suivi de commande en cinq étapes, les bons plans du Canada, un calendrier des départs avec réservation, « Trouve-moi cet article », la fidélité et le parrainage, et un espace administrateur (commandes, devis, paiements, clients, expéditions, NIP de retrait, tarifs, codes promo, chiffre d'affaires). L'identité de la cliente est respectée (brun, taupe, beige, crème et son logo), mobile d'abord, en mode clair et sombre, avec un bouton WhatsApp à message prérempli selon la page plutôt qu'une messagerie intégrée. Démarche : appel de découverte, prototype navigable itéré avec la cliente avant tout codage, questionnaire de découverte et contrat de services. Le prototype est en validation, ses données sont des exemples et le site n'est pas encore en ligne.",
+      en: "A Canada-based personal shopper buys items (SHEIN, Zara, Nike, Dior, Sephora…) for clients in Côte d'Ivoire and ships them to Abidjan. Everything went through WhatsApp, and other accounts were copying her colours and logo. The need: centralize orders on an official site, build credibility, limit impersonation and stop answering every tracking question by hand. I designed a link-based multi-brand cart, a price simulator in both currencies, five-step order tracking, deals from Canada, a departure calendar with booking, \"Find me this item\", loyalty and referrals, and an admin area (orders, quotes, payments, clients, shipments, pickup PINs, rates, promo codes, revenue). The client's identity is respected (brown, taupe, beige, cream and her logo), mobile first, in light and dark mode, with a WhatsApp button that pre-fills a message for each page instead of a built-in chat. Process: a discovery call, a navigable prototype iterated with the client before any coding, a discovery questionnaire and a services contract. The prototype is in validation, its data are examples and the site is not live yet.",
+    },
+    metrics: {
+      fr: ["8 pages + espace administrateur", "5 étapes de suivi de commande", "2 devises · $ CA et F CFA"],
+      en: ["8 pages + admin area", "5 order-tracking steps", "2 currencies · CAD and CFA"]
+    },
+    media: { enabled: true, type: "image", src: "/media/ton-personal-shopper.jpg" }
+  },
+  {
     id: "boa-traiteur",
     year: "2026",
     status: { fr: "Prototype client · Chef privé à Montréal", en: "Client prototype · Private chef in Montreal" },
@@ -323,6 +344,7 @@ const PROJECT_ORDER = [
   "centstep",
   "vibe",
   "kim-dubois",
+  "ton-personal-shopper",
   "boa-traiteur",
   "crcc",
   "financej",
@@ -355,6 +377,7 @@ export const projectStates: Record<string, ProjectState> = {
   "dpm-elevate": "development",
   "centstep": "prototype",
   "kim-dubois": "prototype",
+  "ton-personal-shopper": "prototype",
   "boa-traiteur": "prototype",
   "crcc": "prototype",
   "cantelcox": "academic",
@@ -395,6 +418,7 @@ export const projectTypes: Record<string, ProjectType> = {
   "dpm-elevate": "founder", // sole founder — personal venture
   "centstep": "cofounder",
   "kim-dubois": "client", // first paying client
+  "ton-personal-shopper": "client", // client mandate (TON Personal Shopper)
   "boa-traiteur": "client", // client mandate (chef Max)
   "crcc": "client", // nonprofit redesign mandate
   "cantelcox": "academic", // ÉTS LOG430 term project — team of 5, I signed 60 of 97 commits
@@ -427,6 +451,7 @@ export const caseStudyIds = new Set([
   "dpm-elevate",
   "centstep",
   "kim-dubois",
+  "ton-personal-shopper",
   "boa-traiteur",
   "crcc",
   "cantelcox",
@@ -445,6 +470,7 @@ export const projectRoles: Record<string, { fr: string; en: string }> = {
   "dpm-elevate": { fr: "Fondateur · Design & Prototypage", en: "Founder · Design & Prototyping" },
   "centstep": { fr: "Cofondateur · Conception produit, prototypage et liste d'attente", en: "Co-founder · Product design, prototyping and waitlist" },
   "kim-dubois": { fr: "Freelance · Design, Prototypage & Relation client", en: "Freelance · Design, Prototyping & Client Relations" },
+  "ton-personal-shopper": { fr: "Freelance · Design, Prototypage & Relation client", en: "Freelance · Design, Prototyping & Client Relations" },
   "boa-traiteur": { fr: "Freelance · Design produit, Prototypage & Relation client", en: "Freelance · Product Design, Prototyping & Client Relations" },
   "crcc": { fr: "Design & Prototypage (Refonte)", en: "Design & Prototyping (Redesign)" },
   "cantelcox": { fr: "Architecture & développement · 60 des 97 commits (Projet de session, LOG430)", en: "Architecture & development · 60 of 97 commits (Term project: LOG430)" },
@@ -502,6 +528,9 @@ export const projectLinks: Record<string, { label: string; url: string; type: "g
   "kim-dubois": [
     { label: "Maquette live", url: "/kim-dubois/index.html", type: "live" },
     { label: "Instagram", url: "https://www.instagram.com/kimduboisphotographeanimaliere/", type: "demo" },
+  ],
+  "ton-personal-shopper": [
+    { label: "Maquette live", url: "/ton-personal-shopper/index.html", type: "live" },
   ],
   "boa-traiteur": [
     { label: "Maquette live", url: "/boa-traiteur/index.html", type: "live" },
