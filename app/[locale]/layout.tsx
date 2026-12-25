@@ -14,6 +14,8 @@ import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { Terminal } from "@/components/ui/terminal";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { PlainModeProvider } from "@/components/ui/plain-mode";
+import { SeasonSync } from "@/components/ui/season";
+import { SEASON_SCRIPT } from "@/lib/seasons";
 import { SITE_URL, IS_PRODUCTION, alternatesFor } from "@/lib/site";
 import "@/app/globals.css";
 
@@ -154,6 +156,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {/* Before first paint: sets data-season from the Montréal date (lib/seasons.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: SEASON_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -165,6 +169,7 @@ export default async function LocaleLayout({
         <Providers>
           <NextIntlClientProvider>
             <PlainModeProvider>
+            <SeasonSync />
             <ScrollProgress />
             <Header />
             <main id="main" className="min-h-screen">{children}</main>

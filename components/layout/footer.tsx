@@ -4,6 +4,7 @@ import { Mail, Calendar } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { TerminalTrigger } from "@/components/ui/terminal-trigger";
 import { SysClock } from "@/components/ui/sys-clock";
+import { SeasonMark, SeasonToggle } from "@/components/ui/season";
 
 export function Footer() {
   const locale = useLocale();
@@ -17,7 +18,7 @@ export function Footer() {
           {/* Branding */}
           <div className="flex flex-col gap-3">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="inline-flex h-7 min-w-9 items-center justify-center rounded-[6px] border border-border-strong px-1.5 font-mono text-[11px] font-medium tracking-[-0.04em] text-foreground">RCG</span>
+              <span className="relative inline-flex h-7 min-w-9 items-center justify-center rounded-[6px] border border-border-strong px-1.5 font-mono text-[11px] font-medium tracking-[-0.04em] text-foreground">RCG<SeasonMark /></span>
               <span className="font-mono text-[13px] text-muted-foreground">rcgabriel<span className="text-foreground">.dev</span></span>
             </Link>
             <span className="max-w-[34ch] text-balance font-mono text-xs">{t("location")}</span>
@@ -70,6 +71,7 @@ export function Footer() {
         <hr className="h-px border-0 bg-border-color mt-8 mb-4" />
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <SysClock />
+          <SeasonToggle />
           <span className="font-mono text-xs">&copy; 2026 Ralph Christian Gabriel</span>
           <TerminalTrigger
             ariaLabel={locale === "fr" ? "Ouvrir le terminal" : "Open the terminal"}

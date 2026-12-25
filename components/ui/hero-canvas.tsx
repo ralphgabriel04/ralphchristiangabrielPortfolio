@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createSeasonLayer, type SeasonColors, type SeasonLayer } from "@/lib/season-canvas";
+import { observeSeason, seasonById } from "@/lib/seasons";
+
+const GAP = 30;
 
 /** Interactive dot-grid background (RCG.SYS hero): dots wobble and are drawn to
  *  the cursor, turning accent-coloured within a radius. Skipped under
  *  reduced-motion. Colours read from the parent's computed style so it tracks
- *  the theme. */
+ *  the theme. A seasonal layer is drawn over the grid while a season is on. */
 export function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -25,7 +29,18 @@ export function HeroCanvas() {
       my = -999,
       t = 0,
       raf = 0;
-    let colors: { dot: string; acc: string } | null = null;
+    let colors: { dot: string; acc: string; season: SeasonColors } | null = null;
+    let layer: SeasonLayer | null = null;
+
+    const pickLayer = () => {
+      const season = seasonById(document.documentElement.dataset.season);
+      const box = parent.querySelector("h1")?.parentElement?.getBoundingClientRect();
+      const at = cv.getBoundingClientRect();
+      const copy = box
+        ? { left: box.left - at.left, top: 0, right: box.right - at.left, bottom: box.bottom - at.top }
+        : null;
+      layer = season ? createSeasonLayer(season.id, w, h, GAP, copy) : null;
+    };
 
     const size = () => {
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -36,8 +51,16 @@ export function HeroCanvas() {
       cv.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       colors = null;
+      pickLayer();
     };
     size();
+    let shown = document.documentElement.dataset.season;
+    const unobserve = observeSeason(() => {
+      colors = null;
+      if (shown === document.documentElement.dataset.season) return;
+      shown = document.documentElement.dataset.season;
+      pickLayer();
+    }, true);
 
     const onMove = (e: MouseEvent) => {
       const r = cv.getBoundingClientRect();
@@ -57,19 +80,26 @@ export function HeroCanvas() {
     const ro = new ResizeObserver(() => size());
     ro.observe(parent);
 
-    const draw = () => {
+    const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
       if (!vis) return;
       if (!colors) {
         const cs = getComputedStyle(parent);
+        const acc = cs.getPropertyValue("--accent").trim() || "#FF5A2E";
         colors = {
           dot: cs.color,
-          acc: cs.getPropertyValue("--accent").trim() || "#FF5A2E",
+          acc,
+          season: {
+            ink: cs.color,
+            acc,
+            c2: cs.getPropertyValue("--season-2").trim() || acc,
+            c3: cs.getPropertyValue("--season-3").trim() || acc,
+          },
         };
       }
       t += 0.012;
       ctx.clearRect(0, 0, w, h);
-      const gap = 30,
+      const gap = GAP,
         r0 = 0.9;
       for (let x = gap / 2; x < w; x += gap) {
         for (let y = gap / 2; y < h; y += gap) {
@@ -97,6 +127,7 @@ export function HeroCanvas() {
           ctx.fill();
         }
       }
+      layer?.(ctx, now, colors.season);
       ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(draw);
@@ -105,6 +136,7 @@ export function HeroCanvas() {
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      unobserve();
       parent.removeEventListener("mousemove", onMove);
       parent.removeEventListener("mouseleave", onLeave);
     };

@@ -11,6 +11,7 @@ import { TrackedLink } from "@/components/ui/tracked-link";
 import { HeroStatus } from "@/components/ui/hero-status";
 import { EmailCopy } from "@/components/ui/email-copy";
 import { HeroCanvas } from "@/components/ui/hero-canvas";
+import { SeasonGreeting } from "@/components/ui/season";
 import { CountUp } from "@/components/ui/count-up";
 import { PlainBanner, Lexicon, PlainSwap } from "@/components/ui/plain-mode";
 import { stackGroups, usedIn } from "@/lib/stack";
@@ -55,6 +56,7 @@ function HomeContent() {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-20">
         <HeroCanvas />
+        <SeasonGreeting />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
