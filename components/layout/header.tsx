@@ -10,6 +10,7 @@ import { PulseDot } from "@/components/ui/pulse-dot";
 import { Button } from "@/components/ui/button";
 import { openTerminal } from "@/components/ui/terminal";
 import { PlainToggle } from "@/components/ui/plain-mode";
+import { SeasonMark } from "@/components/ui/season";
 import { trackEvent } from "@/lib/analytics";
 
 /** Terminal-style path shown in the header logo, per current route (v2 logic):
@@ -92,8 +93,9 @@ export function Header() {
         {/* Left: Logo + Desktop Nav */}
         <div className="flex items-center gap-6 lg:gap-4 xl:gap-6">
           <Link href="/" className="inline-flex items-center gap-2.5 p-1">
-            <span className="inline-flex h-7 min-w-9 items-center justify-center rounded-[6px] border border-border-strong px-1.5 font-mono text-[11px] font-medium tracking-[-0.04em]">
+            <span className="relative inline-flex h-7 min-w-9 items-center justify-center rounded-[6px] border border-border-strong px-1.5 font-mono text-[11px] font-medium tracking-[-0.04em]">
               RCG
+              <SeasonMark />
             </span>
             <span className="hidden max-w-[150px] truncate font-mono text-[13px] text-muted-foreground sm:inline lg:hidden xl:inline xl:max-w-[220px]">
               {headerPath}
@@ -198,7 +200,7 @@ export function Header() {
       >
         <div className="mb-8 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2.5" onClick={() => setDrawerOpen(false)}>
-            <span className="inline-flex h-7 min-w-9 items-center justify-center rounded-[6px] border border-border-strong px-1.5 font-mono text-[11px] font-medium tracking-[-0.04em]">RCG</span>
+            <span className="relative inline-flex h-7 min-w-9 items-center justify-center rounded-[6px] border border-border-strong px-1.5 font-mono text-[11px] font-medium tracking-[-0.04em]">RCG<SeasonMark /></span>
             <span className="font-mono text-[13px] text-muted-foreground">{headerPath}</span>
           </Link>
           <Button variant="ghost" size="icon" aria-label={tA("closeMenu")} onClick={() => setDrawerOpen(false)}>

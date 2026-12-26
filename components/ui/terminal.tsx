@@ -9,6 +9,7 @@ import { demos } from "@/lib/demos";
 import { certifications } from "@/lib/certifications";
 import { books } from "@/lib/library";
 import { trackEvent } from "@/lib/analytics";
+import { SEASONS, previewSeason, seasonById, setSeasonEnabled } from "@/lib/seasons";
 
 /** Open (or toggle) the RCG.SYS terminal from anywhere (header, footer, hero). */
 export function openTerminal() {
@@ -134,7 +135,7 @@ export function Terminal() {
         push([
           out("whoami · projets · etude 01|02|03 · demos · stack · parcours · certifs"),
           out("apropos · photos · lectures · temoignages · contact · cv · recruteur"),
-          out("theme · fr|en · clear · sudo hire", COL.info),
+          out(L("theme · saison · fr|en · clear · sudo hire", "theme · season · fr|en · clear · sudo hire"), COL.info),
         ]);
       } else if (cmd === "whoami") {
         push([
@@ -235,6 +236,27 @@ export function Terminal() {
       } else if (cmd === "theme") {
         setTheme(resolvedTheme === "dark" ? "light" : "dark");
         push([out(L("thème basculé", "theme toggled"), COL.ok)]);
+      } else if (/^(saison|season)( |$)/.test(cmd)) {
+        const arg = cmd.split(" ").slice(1).join("-");
+        const picked = seasonById(arg);
+        const lang = fr ? "fr" : "en";
+        const verb = L("saison", "season");
+        if (picked) {
+          previewSeason(picked.id);
+          push([out(L("aperçu : ", "preview: ") + picked.name[lang] + L(" · `saison auto` pour revenir au calendrier", " · `season auto` to go back to the calendar"), COL.ok)]);
+        } else if (arg === "auto") {
+          previewSeason(null);
+          setSeasonEnabled(true);
+          push([out(L("le thème saisonnier suit le calendrier", "the seasonal theme follows the calendar"), COL.ok)]);
+        } else if (arg === "off") {
+          setSeasonEnabled(false);
+          push([out(L("thème saisonnier désactivé", "seasonal theme off"), COL.ok)]);
+        } else {
+          push([
+            ...SEASONS.map((s) => out(`${verb} ${s.id} · ${s.name[lang]}`)),
+            out(`${verb} auto · ${verb} off`, COL.info),
+          ]);
+        }
       } else if (cmd === "fr" || cmd === "en") {
         push([out(cmd === "fr" ? "langue : français" : "language: english", COL.ok)]);
         setTimeout(() => router.replace(pathname, { locale: cmd }), 120);
